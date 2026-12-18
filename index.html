@@ -2059,12 +2059,53 @@ function soloProject(k){
 function solo10Items(){return SOLOS.map((S,k)=>({num:k+1,genre:GENRE[S.g],title:S.n,p:soloProject(k),sheets:[[0,'แพตเทิร์น 2 ห้อง (ห้อง 1)'],[2,'โซโล่ ห้องแรก (ห้อง 3)']],get:()=>soloProject(k)}));}
 function fill20Items(){return FILL20.map(([gi,fi],k)=>{const o=fillInfo(gi,fi);return {num:k+1,genre:GENRE[gi],title:FILL_FILLS[fi].n,p:o.p,from:o.from,fill:true,
   get:()=>{const q=fillProject(gi,fi).p;q.title='Fill-in '+(k+1)+' · '+GENRE[gi]+' · '+FILL_FILLS[fi].n;return q;}};});}
+/* ===== Chops lesson: gospel chops (sextuplet grid: 6 steps per beat) ===== */
+/* each chop = 4 groups of 6 steps (beat 1..4).  S=snare T=tom1 U=tom2 F=floor K=kick  '.'=keep gospel groove  '-'=rest */
+const GOSPEL_G={bpm:72,hh:'x--x--x--x--x--x--x--x--',sd:'------x-----------x-----',bd:'x-----------x--x--------'};
+const CHOPS=[
+ {n:'ทริปเล็ตสแนร์ จังหวะที่ 4',lv:'ง่ายมาก',bpm:66,s:['......','......','......','S-S-S-'],
+  d:'ตีสแนร์สามตัวเท่าๆ กัน (ทริปเล็ต) ในจังหวะที่ 4 ก่อนกลับเข้ากรูฟ',t:'นับ "ทริ-เปิ้ล-เล็ต" ในใจ ให้ตัวที่ 1 ตรงกับจังหวะ'},
+ {n:'ทริปเล็ตสแนร์ ไล่ลงทอม',lv:'ง่าย',bpm:66,s:['......','......','S-S-S-','T-U-F-'],
+  d:'สแนร์ทริปเล็ตในจังหวะ 3 แล้วย้ายไปทอม 1 ทอม 2 และฟลอร์ทอมในจังหวะ 4',t:'มือต้องย้ายไปทอมล่วงหน้า อย่ารอให้ถึงตัวนั้นก่อน'},
+ {n:'เซ็กซ์ทูเพลตสแนร์ 1 จังหวะ',lv:'ง่าย',bpm:60,s:['......','......','......','SSSSSS'],
+  d:'ตีสแนร์ 6 ตัวติดกันในจังหวะที่ 4 สลับมือ R L R L R L',t:'ซ้อมช้าก่อน ให้เสียงสม่ำเสมอ แล้วค่อยเพิ่มความเร็ว'},
+ {n:'ไล่ 6 เสียง จังหวะที่ 4',lv:'กลาง',bpm:60,s:['......','......','......','SSTTUF'],
+  d:'สแนร์สองตัว ทอม 1 สองตัว ทอม 2 และฟลอร์ทอมอย่างละตัว ไล่จากสูงไปต่ำ',t:'ตัวสุดท้ายบนฟลอร์ทอมให้เสียงหนักที่สุด เพื่อนำกลับเข้ากรูฟ'},
+ {n:'สามตัวต่อเสียง 2 จังหวะ',lv:'กลาง',bpm:60,s:['......','......','SSSTTT','UUUFFF'],
+  d:'สแนร์ 3 ตัว ทอม 1 3 ตัว ทอม 2 3 ตัว ฟลอร์ทอม 3 ตัว ไล่ลงต่อเนื่อง 2 จังหวะ',t:'ตัวแรกของแต่ละกลุ่มเน้นเล็กน้อย จะได้ไม่หลงว่าอยู่ที่ไหน'},
+ {n:'ไล่ลงแล้วไล่ขึ้น',lv:'กลาง',bpm:60,s:['......','......','SSTTUU','FFUUTT'],
+  d:'ไล่ลงจากสแนร์ถึงฟลอร์ทอม แล้วไล่ขึ้นกลับมา ตัวละสองครั้ง',t:'ตรงที่เปลี่ยนทิศ (ฟลอร์ทอมไปทอม 2) ให้ซ้อมช้าเป็นพิเศษ'},
+ {n:'กอสเปลสะดุด (stutter)',lv:'กลาง',bpm:60,s:['......','......','S-SSS-','T-TTU-'],
+  d:'ตีเว้นเป็นช่วงๆ สไตล์กอสเปล สแนร์แล้วต่อทอม ให้รู้สึกสะดุดแล้วพุ่งไปข้างหน้า',t:'ช่องว่างต้องนิ่ง นับต่อในใจไม่ให้จังหวะเร่ง'},
+ {n:'แทรกกระเดื่องกลางฟิล',lv:'ยาก',bpm:56,s:['......','......','SSKKSS','TTKKUF'],
+  d:'เพิ่มกระเดื่องสองตัวคั่นกลางระหว่างมือ ในสองจังหวะสุดท้าย',t:'ให้เท้ากับมือสลับกันเท่ากัน ห้ามรีบเท้า'},
+ {n:'ไล่ทอมเต็มห้อง',lv:'ยาก',bpm:52,s:['SSTTUF','SSTTUF','FFUUTT','SSSSSS'],
+  d:'ทั้งห้องเป็นฟิลต่อเนื่อง สองจังหวะแรกไล่ลง จังหวะ 3 ไล่ขึ้น จังหวะ 4 สแนร์รัวปิด',t:'ซ้อมทีละจังหวะ แล้วค่อยต่อเป็นสองจังหวะ และเต็มห้อง'},
+ {n:'สามตัวต่อเสียง เต็มห้อง',lv:'ยากมาก',bpm:50,s:['SSSTTT','UUUFFF','FFFUUU','TTTSSS'],
+  d:'กลุ่มสามตัวไล่ลงแล้วไล่ขึ้นตลอดทั้งห้อง ครบ 24 ตัว',t:'ใช้เสียงเบาก่อน เน้นความสม่ำเสมอ แล้วค่อยเพิ่มความดัง'}
+];
+function chopsProject(k){
+  const C=CHOPS[k],g=GOSPEL_G,p=newProject();
+  p.title='Chops '+(k+1)+' · กอสเปล · '+C.n;p.bpm=C.bpm;p.sig='4/4';p.sub=6;p.bars=4;p.swing=0;p.style='rock';
+  p.chords=['C','F','C','G'];p.grid=emptyGrid(p);p.stk=emptyStk(p);
+  const n=spb(p);
+  for(let b=0;b<4;b++)['hh','sd','bd'].forEach(kk=>{for(let i=0;i<n;i++)if(g[kk][i]==='x')p.grid[kk][b*n+i]=1;});
+  p.grid.cr[0]=2;p.grid.hh[0]=0;
+  const cs=C.s.join(''),base=3*n;
+  for(let i=0;i<n;i++){const ch=cs[i];if(ch==='.')continue;LANES.forEach(l=>{p.grid[l.k][base+i]=0;});if(FILL_MAP[ch])p.grid[FILL_MAP[ch]][base+i]=1;}
+  const keep=P;P=p;try{for(let b=0;b<4;b++)autoStickBar(b);cleanStk(p);}finally{P=keep;}
+  p.lesson={level:'ชอปส์ กอสเปล',goal:C.bpm+20,desc:C.d+' (กรูฟ 3 ห้องแรก ชอปส์ในห้องที่ 4 แล้ววนกลับเข้าฉาบ)',
+    steps:['ซ้อมกรูฟกอสเปล 3 ห้องแรกให้นิ่งที่ '+C.bpm+' BPM','ซ้อมเฉพาะห้องที่ 4 ช้าๆ ตามลำดับมือที่แสดง (6 ช่องต่อจังหวะ)','ต่อกับกรูฟ แล้วเพิ่มความเร็วทีละ 4 BPM จนถึง '+(C.bpm+20)+' BPM'],
+    tips:[C.t,'ชอปส์ต้องจบให้ตรงจังหวะ 1 ของห้องถัดไป แล้วเข้าฉาบพร้อมกระเดื่อง']};
+  return p;
+}
+function chopsItems(){return CHOPS.map((C,k)=>({num:k+1,genre:'กอสเปล · '+C.lv,title:C.n,p:chopsProject(k),get:()=>chopsProject(k)}));}
 function buildHome(){
   const L=homeLessons(),list=$('hmList'),cur=L.find(l=>l.key===homeSel);list.innerHTML='';
   $('hmLessons').innerHTML='';
   if(!cur){
     $('hmTitle').textContent='🎤 เลือกบทเรียน';$('hmDesc').textContent='';$('hmBack').hidden=true;list.className='hmtopics';
-    L.forEach(l=>{const cnt=l.key==='Fill-in'?20+l.notes.length:l.key==='Solo Lesson'?10+l.notes.length:l.notes.length;
+    L.forEach(l=>{const cnt=l.key==='Fill-in'?20+l.notes.length:l.key==='Solo Lesson'?10+l.notes.length:l.key==='Chops'?10+l.notes.length:l.notes.length;
       const b=h('button','btn topic');b.append(h('b','',l.name),h('small','',cnt?cnt+' แบบฝึก':'ยังไม่มีแบบฝึก'));
       b.onclick=()=>{homeSel=l.key;buildHome();window.scrollTo(0,0);};list.append(b);});
     return;
@@ -2072,10 +2113,10 @@ function buildHome(){
   $('hmBack').hidden=false;$('hmBack').textContent='← เลือกบทเรียน';
   const isFill=cur.key==='Fill-in';
   const notes=cur.notes.map(d=>({title:d.title||'โน้ตไม่มีชื่อ',get:()=>fromData(d)}));
-  const isSolo=cur.key==='Solo Lesson';
-  const items=isFill?fill20Items().concat(notes):isSolo?solo10Items().concat(notes):notes;
+  const isSolo=cur.key==='Solo Lesson',isChops=cur.key==='Chops';
+  const items=isFill?fill20Items().concat(notes):isSolo?solo10Items().concat(notes):isChops?chopsItems().concat(notes):notes;
   $('hmTitle').textContent=cur.name;list.className='lessons';
-  $('hmDesc').textContent=isSolo?'10 บทเรียน: ตีแพตเทิร์น 2 ห้อง แล้วโซโล่สแนร์ ทอม 1 ทอม 2 และฟลอร์ทอมอีก 10 ห้อง · กด "▶ เล่น" มุมขวาบน':isFill?'20 แบบฝึก ผสมแนวร็อก ป๊อป และดิสโก้ · กด "▶ เล่น" มุมขวาบนของแต่ละข้อ':(items.length?'เลือกแบบฝึกเพื่อเปิดโน้ตเลื่อน':'ยังไม่มีแบบฝึกในบทเรียนนี้ (ครูเพิ่มได้ในส่วนของครู)');
+  $('hmDesc').textContent=isChops?'10 ชอปส์แนวกอสเปล: กรูฟ 3 ห้อง แล้วชอปส์ทริปเล็ตและเซ็กซ์ทูเพลตในห้องที่ 4 · กด "▶ เล่น"':isSolo?'10 บทเรียน: ตีแพตเทิร์น 2 ห้อง แล้วโซโล่สแนร์ ทอม 1 ทอม 2 และฟลอร์ทอมอีก 10 ห้อง · กด "▶ เล่น" มุมขวาบน':isFill?'20 แบบฝึก ผสมแนวร็อก ป๊อป และดิสโก้ · กด "▶ เล่น" มุมขวาบนของแต่ละข้อ':(items.length?'เลือกแบบฝึกเพื่อเปิดโน้ตเลื่อน':'ยังไม่มีแบบฝึกในบทเรียนนี้ (ครูเพิ่มได้ในส่วนของครู)');
   items.forEach((it,idx)=>{
     const c=h('div','lcard hcard'),row=h('div','hrow');
     row.append(h('div','hn',(it.num?it.num+'. ':'')+it.title));
