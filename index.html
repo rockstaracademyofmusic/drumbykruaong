@@ -1,4 +1,4 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0618"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rockstar"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
 <title>Rockstar Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Mali:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
@@ -281,10 +281,24 @@ header.top{justify-content:center}
 .hcard .hn{flex:1;min-width:0}
 .hcard .mg.big{max-width:none;width:100%}
 .sheet{background:#fff;border-radius:12px;padding:6px 4px;margin-top:8px}.sheet svg{display:block;width:100%;height:auto}
+
+header.top{position:relative}
+.instBtn{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:30;display:none;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:0;border-radius:999px;cursor:pointer;font:600 13px/1 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff4fa8,#c2145f);box-shadow:0 0 0 1.5px rgba(255,255,255,.55) inset,0 6px 18px rgba(255,60,160,.45),0 0 22px rgba(255,79,168,.35);animation:instGlow 2.4s ease-in-out infinite;margin:0}
+.instBtn.on{display:inline-flex}
+.instBtn img{width:30px;height:30px;border-radius:50%;display:block;box-shadow:0 0 0 2px #fff}
+.instBtn:active{transform:scale(.96)}
+@keyframes instGlow{0%,100%{box-shadow:0 0 0 1.5px rgba(255,255,255,.55) inset,0 6px 18px rgba(255,60,160,.45),0 0 14px rgba(255,79,168,.25)}50%{box-shadow:0 0 0 1.5px rgba(255,255,255,.55) inset,0 6px 22px rgba(255,60,160,.6),0 0 30px rgba(255,79,168,.6)}}
+.instHelp{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,2,12,.7);padding:20px}
+.instHelp.on{display:flex}
+.instHelp div{max-width:340px;background:#1b0f2e;color:#fff;border:2px solid #ff4fa8;border-radius:18px;padding:18px 20px;font:500 15px/1.6 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.instHelp b{color:#ffd6ea}
+.instHelp button{margin:12px 0 0;padding:8px 22px;border:0;border-radius:999px;background:#ff4fa8;color:#fff;font:inherit;cursor:pointer}
+@media (max-width:520px){.instBtn{font-size:12px;padding-right:11px}}
 </style>
 
 <div class="wrap">
   <header class="top">
+  <button class="instBtn" id="instBtn" type="button" aria-label="ติดตั้งแอป"><img src="icon-192.png" alt=""><span>ติดตั้งแอป</span></button>
 <div class="hero">
 <svg viewBox="0 0 640 290" role="img" aria-label="มองขึ้นไปบนเวทีคอนเสิร์ต มีชุดกลองสีชมพูบานเย็นตั้งอยู่บนแท่น เด็กๆ ถือไม้กลองยืนเรียงกัน และมีผู้ชมเต็มด้านล่าง" class="herosvg">
  <defs>
@@ -2180,5 +2194,27 @@ function doImport(text){
   setView('home');
 })();
 
+</script>
+
+<div class="instHelp" id="instHelp"><div id="instHelpTx"></div></div>
+<script>
+(function(){
+  var btn=document.getElementById('instBtn'),help=document.getElementById('instHelp'),tx=document.getElementById('instHelpTx'),dp=null;
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  function say(h){tx.innerHTML=h+'<br><button type="button">ตกลง</button>';help.classList.add('on');tx.querySelector('button').onclick=function(){help.classList.remove('on')}}
+  help.onclick=function(e){if(e.target===help)help.classList.remove('on')};
+  if(!standalone&&btn){
+    if(ios){btn.classList.add('on')}
+    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;btn.classList.add('on')});
+    window.addEventListener('appinstalled',function(){btn.classList.remove('on');dp=null});
+    btn.onclick=function(){
+      if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;btn.classList.remove('on')}).catch(function(){})}
+      else if(ios){say('บน iPhone / iPad<br>1) กดปุ่ม <b>แชร์</b> (ไอคอนสี่เหลี่ยมมีลูกศรขึ้น) ที่แถบเบราว์เซอร์<br>2) เลือก <b>เพิ่มไปยังหน้าจอโฮม</b><br>3) กด <b>เพิ่ม</b>')}
+      else{say('เปิดเมนูของเบราว์เซอร์ (⋮) แล้วเลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b>')}
+    };
+  }
+  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+})();
 </script>
 </body></html>
