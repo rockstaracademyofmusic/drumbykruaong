@@ -294,6 +294,14 @@ header.top{position:relative}
 .instHelp b{color:#ffd6ea}
 .instHelp button{margin:12px 0 0;padding:8px 22px;border:0;border-radius:999px;background:#ff4fa8;color:#fff;font:inherit;cursor:pointer}
 @media (max-width:520px){.instBtn{font-size:12px;padding-right:11px}}
+
+#sTop{display:none;flex:0 0 auto;border-radius:16px;overflow:hidden;border:2px solid color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 0 22px rgba(255,61,154,.25);background:#120a1f}
+#sTop.off{display:none!important}
+#sTop svg{width:100%;height:100%;display:block}
+#sMain.lane{align-items:stretch}
+#sMain.lane #sKid{display:none!important}
+#sMain.lane #sTop{display:block;height:100%;aspect-ratio:380/440;max-width:46%}
+@media (orientation:portrait){#sMain.lane{flex-direction:column}#sMain.lane #sCv{flex:0 0 38%;height:auto;width:100%}#sMain.lane #sTop{flex:1 1 0;min-height:0;width:100%;height:auto;aspect-ratio:auto;max-width:none}}
 </style>
 
 <div class="wrap">
@@ -551,9 +559,9 @@ header.top{position:relative}
     <div class="ptop">
       <button class="btn" id="sBack">← หน้าแรก</button>
       <strong id="sTitle"></strong>
-      <button class="btn" id="sKidBtn" title="แสดง/ซ่อนกลองตัวอย่าง">🥁</button><button class="btn" id="sSet">🔊</button>
+      <button class="btn" id="sModeBtn" title="สลับแบบโน้ต">🎼 บรรทัด</button><button class="btn" id="sKidBtn" title="แสดง/ซ่อนกลองตัวอย่าง">🥁</button><button class="btn" id="sSet">🔊</button>
     </div>
-    <div id="sMain"><canvas id="sCv"></canvas><div id="sKid" aria-label="กลองตัวอย่าง"></div></div>
+    <div id="sMain"><canvas id="sCv"></canvas><div id="sKid" aria-label="กลองตัวอย่าง"></div><div id="sTop"></div></div>
     <div class="pctl">
       <button class="playbtn" id="sPlay" aria-label="เล่น / หยุด">▶</button>
       <div class="spd">
@@ -1662,6 +1670,7 @@ function kidPlay(items,beat,stk,idx,total){
 function kidHit(q){
   const n=spb(P),idx=q.bar*n+q.step,items=[];
   LANES.forEach(l=>{const v=P.grid[l.k][idx];if(v)items.push({k:l.k,v});});
+  try{topHit(items,P.stk&&P.stk[idx]);}catch(_){}
   const r=rangeInfo();
   kidPlay(items,q.step%P.sub===0,(P.stk&&P.stk[idx]==='L'&&hatOnlyAt(P,idx)&&!hatInRun(P,idx))?'R':P.stk&&P.stk[idx],(q.bar-r.s)*n+q.step,r.n*n);
 }
@@ -1845,7 +1854,116 @@ $('sRange').oninput=()=>setBpm(+$('sRange').value);
 $('sSet').onclick=()=>{const p=$('sPanel');p.hidden=!p.hidden;if(!p.hidden){document.querySelectorAll('[data-vol]').forEach(r=>{r.value=Math.round(M[r.dataset.vol]*100);});syncMute();}};
 $('sPanelX').onclick=()=>{$('sPanel').hidden=true;};
 $('sStudent').onclick=()=>$('studentBtn').click();$('sClick').onclick=()=>$('clickBtn').click();
-$('sBack').onclick=()=>goHome();$('sKidBtn').onclick=()=>{const k=$('sKid');k.classList.toggle('off');$('sKidBtn').style.opacity=k.classList.contains('off')?.5:1;};$('sNext').onclick=playNext;
+$('sBack').onclick=()=>goHome();$('sKidBtn').onclick=()=>{const k=$('sMain').classList.contains('lane')?$('sTop'):$('sKid');k.classList.toggle('off');$('sKidBtn').style.opacity=k.classList.contains('off')?.5:1;};$('sNext').onclick=playNext;
+
+/* ===== Top-down kit with a human drummer (lane mode) ===== */
+const TPT={t1:[160,172,26],t2:[222,172,26],sd:[178,264,29],ft:[292,262,34],hh:[88,250,30],cr:[84,160,35],rd:[300,176,36],c2:[240,112,26],sp:[140,112,16],ch:[336,212,20],cb:[191,140,9]};
+const TPALIAS={cs:'sd',oh:'hh'};
+const TSH={L:[140,340],R:[240,340]},TL1=80,TL2=78,TLS=78;
+const TOPV={run:false,amp:{},last:'L',foot:{R:0,L:0},fp:{R:0,L:0},H:{L:null,R:null}};
+function topSvg(){
+  const drum=(k,c)=>{const [x,y,r]=TPT[k],col=KC[k]||'#ff4fa8';
+    return `<g class="tpp" data-k="${k}" data-x="${x}" data-y="${y}"><circle class="gl" cx="${x}" cy="${y}" r="${r+14}" fill="${col}" opacity="0"/>
+    <circle cx="${x}" cy="${y}" r="${r+5}" fill="#E6177A" stroke="#0c0710" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="${r+1.5}" fill="#141016"/>
+    <circle cx="${x}" cy="${y}" r="${r-2.5}" fill="url(#tpHead)"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="none" stroke="#cfc3c9" stroke-width="1" opacity=".7"/>
+    ${[45,135,225,315].map(a=>{const rr=r+3.5,ax=x+rr*Math.cos(a*Math.PI/180),ay=y+rr*Math.sin(a*Math.PI/180);return `<circle cx="${ax.toFixed(1)}" cy="${ay.toFixed(1)}" r="2.6" fill="#d9dde6" stroke="#0c0710" stroke-width=".6"/>`;}).join('')}</g>`;};
+  const cym=(k)=>{const [x,y,r]=TPT[k],col=KC[k]||'#E8C34A';
+    return `<g class="tpp" data-k="${k}" data-x="${x}" data-y="${y}" data-cym="1"><circle class="gl" cx="${x}" cy="${y}" r="${r+12}" fill="${col}" opacity="0"/>
+    <circle cx="${x}" cy="${y}" r="${r}" fill="url(#tpBrass)" stroke="#7a5714" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${r*.78}" fill="none" stroke="#fff" stroke-opacity=".28"/>
+    <circle cx="${x}" cy="${y}" r="${r*.55}" fill="none" stroke="#7a5714" stroke-opacity=".35"/><circle cx="${x}" cy="${y}" r="${r*.22}" fill="url(#tpBell)" stroke="#7a5714" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="2" fill="#3a2a10"/></g>`;};
+  const stk=['L','R'].map(h=>`<g id="tpa${h}"><line class="sl" stroke="#2a2f55" stroke-linecap="round"/><line class="fa" stroke="#F7D9C4" stroke-linecap="round" stroke-width="13"/><circle class="hd" r="8.5" fill="#F7D9C4"/><line class="sk0" stroke="#0c0710" stroke-opacity=".5" stroke-linecap="round" stroke-width="7.5"/><line class="sk" stroke="#f1dfbd" stroke-linecap="round" stroke-width="4.6"/><circle class="tip" r="3.2" fill="#8a6238"/></g>`).join('');
+  const foot=(h,x,y)=>`<g id="tpf${h}" data-x="${x}" data-y="${y}"><rect x="${x-11}" y="${y-18}" width="22" height="40" rx="10" fill="#fff" stroke="#d3cbd5" stroke-width="1.2"/><rect x="${x-11}" y="${y-18}" width="22" height="13" rx="6" fill="#e9e3ec"/></g>`;
+  return `<svg viewBox="0 0 380 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="กลองชุดมองจากด้านบน มีมือกลองตีตามโน้ต">
+  <defs><radialGradient id="tpBrass" cx=".38" cy=".32" r=".9"><stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#e3b73f"/><stop offset="1" stop-color="#a87a1d"/></radialGradient>
+  <radialGradient id="tpBell" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#b8892a"/></radialGradient>
+  <radialGradient id="tpHead" cx=".4" cy=".35" r=".9"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dcd2d8"/></radialGradient>
+  <radialGradient id="tpFloor" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2a1745"/><stop offset="1" stop-color="#150b25"/></radialGradient>
+  <filter id="tpSh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <rect width="380" height="440" fill="#120a1f"/>
+  <circle cx="190" cy="236" r="212" fill="url(#tpFloor)" stroke="#ffe3f0" stroke-width="7" opacity=".95"/><circle cx="190" cy="236" r="196" fill="none" stroke="#ff4fa8" stroke-width="3" opacity=".8"/>
+  <g class="tpp" data-k="bd" data-x="190" data-y="150"><circle class="gl" cx="190" cy="150" r="78" fill="${KC.bd}" opacity="0"/>
+   <rect x="152" y="98" width="76" height="106" rx="9" fill="#E6177A" stroke="#0c0710" stroke-width="1.5"/><rect x="150" y="96" width="80" height="10" rx="4" fill="#141016"/><rect x="150" y="196" width="80" height="10" rx="4" fill="#141016"/>
+   <rect x="160" y="110" width="9" height="82" rx="4" fill="#fff" opacity=".18"/>${[110,150,190].map(y=>`<circle cx="152" cy="${y}" r="2.6" fill="#d9dde6"/><circle cx="228" cy="${y}" r="2.6" fill="#d9dde6"/>`).join('')}</g>
+  <g class="tpp" data-k="bp" data-x="196" data-y="226"><rect x="186" y="208" width="22" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect class="gl" x="180" y="204" width="34" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  <g class="tpp" data-k="hp" data-x="96" data-y="322"><rect x="82" y="296" width="28" height="48" rx="6" fill="#2b2433" stroke="#E8C34A" stroke-width="1.4"/><rect class="gl" x="76" y="290" width="40" height="60" rx="9" fill="${KC.hp}" opacity="0"/></g>
+  <path d="M96 296 L88 252" stroke="#9aa0aa" stroke-width="3"/>
+  <path d="M168 392 Q150 345 100 320" fill="none" stroke="#2c3350" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M212 392 Q222 320 198 250" fill="none" stroke="#2c3350" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+  ${foot('L',98,322)}${foot('R',198,236)}
+  <ellipse cx="190" cy="390" rx="40" ry="30" fill="#241c2e" stroke="#ff4fa8" stroke-width="1.5" opacity=".95"/>
+  ${drum('sd')}${drum('ft')}${drum('t1')}${drum('t2')}
+  <g class="tpp" data-k="cb" data-x="191" data-y="140"><circle class="gl" cx="191" cy="140" r="20" fill="${KC.cb}" opacity="0"/><circle cx="191" cy="140" r="9" fill="#d9a62e" stroke="#7a5714"/></g>
+  ${cym('hh')}${cym('cr')}${cym('rd')}${cym('c2')}${cym('sp')}${cym('ch')}
+  <g id="tpBody"><ellipse cx="190" cy="352" rx="68" ry="30" fill="#2a2638" stroke="#0c0710" stroke-width="1.5"/><ellipse cx="190" cy="352" rx="54" ry="22" fill="#34304a"/><path d="M146 346 Q190 330 234 346" fill="none" stroke="#ff4fa8" stroke-width="4" stroke-linecap="round"/>
+   <circle cx="190" cy="368" r="21" fill="#3a271d"/><circle cx="170" cy="368" r="4.5" fill="#F7D9C4"/><circle cx="210" cy="368" r="4.5" fill="#F7D9C4"/><path d="M178 358 Q190 352 202 358" fill="none" stroke="#5a3d2d" stroke-width="2.4" stroke-linecap="round"/><path d="M180 372 Q190 380 200 372" fill="none" stroke="#5a3d2d" stroke-width="2.4" stroke-linecap="round" opacity=".7"/></g>
+  ${stk}
+  </svg>`;
+}
+const TP={el:{},pad:{},arm:{}};
+function topInit(){
+  const box=$('sTop');box.innerHTML=topSvg();TP.pad={};
+  box.querySelectorAll('.tpp').forEach(g=>{TP.pad[g.dataset.k]={g,x:+g.dataset.x,y:+g.dataset.y,cym:!!g.dataset.cym,gl:g.querySelector('.gl')};});
+  ['L','R'].forEach(h=>{const g=box.querySelector('#tpa'+h);TP.arm[h]={sl:g.querySelector('.sl'),fa:g.querySelector('.fa'),hd:g.querySelector('.hd'),sk0:g.querySelector('.sk0'),sk:g.querySelector('.sk'),tip:g.querySelector('.tip')};
+    const rest=h==='L'?[TPT.sd[0]-8,TPT.sd[1]]:[TPT.hh[0]+6,TPT.hh[1]];
+    TOPV.H[h]={cur:rest.slice(),from:rest.slice(),to:rest.slice(),rest:rest.slice(),t0:0,t1:0,fired:true,k:null};});
+  TP.foot={L:box.querySelector('#tpfL'),R:box.querySelector('#tpfR')};
+  topFrame(performance.now());
+}
+function topPose(h,tip){
+  const A=TP.arm[h],S=TSH[h],dx=tip[0]-S[0],dy=tip[1]-S[1],d=Math.hypot(dx,dy)||1,u=[dx/d,dy/d];
+  const hd=clamp(d-TLS,46,TL1+TL2-6),H=[S[0]+u[0]*hd,S[1]+u[1]*hd],dir=h==='L'?-1:1;
+  const c1=ik(S[0],S[1],H[0],H[1],TL1,TL2,1),c2=ik(S[0],S[1],H[0],H[1],TL1,TL2,-1);
+  const e=((c1[0]-190)*dir>(c2[0]-190)*dir)?c1:c2;
+  A.sl.setAttribute('x1',S[0]);A.sl.setAttribute('y1',S[1]);A.sl.setAttribute('x2',e[0]);A.sl.setAttribute('y2',e[1]);A.sl.setAttribute('stroke-width',22);A.sl.setAttribute('stroke','#2c2a44');
+  A.fa.setAttribute('x1',e[0]);A.fa.setAttribute('y1',e[1]);A.fa.setAttribute('x2',H[0]);A.fa.setAttribute('y2',H[1]);
+  A.hd.setAttribute('cx',H[0]);A.hd.setAttribute('cy',H[1]);
+  const sx=H[0]-u[0]*12,sy=H[1]-u[1]*12;
+  [A.sk0,A.sk].forEach(l=>{l.setAttribute('x1',sx);l.setAttribute('y1',sy);l.setAttribute('x2',tip[0]);l.setAttribute('y2',tip[1]);});
+  A.tip.setAttribute('cx',tip[0]);A.tip.setAttribute('cy',tip[1]);
+}
+const tEase=t=>t<=0?0:t>=1?1:t*t*(3-2*t);
+function topFrame(ts){
+  if(!TP.arm.L)return false;
+  const now=ts/1000;let busy=false;
+  ['L','R'].forEach(h=>{const H=TOPV.H[h];let p;
+    if(now<H.t1){const u=tEase((now-H.t0)/Math.max(.02,H.t1-H.t0));p=[H.from[0]+(H.to[0]-H.from[0])*u,H.from[1]+(H.to[1]-H.from[1])*u];busy=true;}
+    else{if(!H.fired){H.fired=true;if(H.k){TOPV.amp[H.k]=Math.max(TOPV.amp[H.k]||0,H.a||1);}}
+      const u=tEase((now-H.t1)/.22);p=[H.to[0]+(H.rest[0]-H.to[0])*u,H.to[1]+(H.rest[1]-H.to[1])*u];if(u<1)busy=true;}
+    H.cur=p;topPose(h,p);});
+  Object.keys(TP.pad).forEach(k=>{const P_=TP.pad[k],a=TOPV.amp[k]||0;if(a>0.01){busy=true;
+    const s=1+.06*a,rot=P_.cym?Math.sin(now*40)*3*a:0;
+    P_.g.setAttribute('transform',`translate(${P_.x} ${P_.y}) rotate(${rot.toFixed(2)}) scale(${s.toFixed(3)}) translate(${-P_.x} ${-P_.y})`);
+    if(P_.gl)P_.gl.setAttribute('opacity',Math.min(.85,a*.7).toFixed(2));
+    TOPV.amp[k]=a*Math.pow(.0009,1/60*Math.max(.5,Math.min(3,(ts-(TOPV.lt||ts))/16.7)));}
+    else if(a){TOPV.amp[k]=0;P_.g.removeAttribute('transform');if(P_.gl)P_.gl.setAttribute('opacity',0);}});
+  ['L','R'].forEach(h=>{const f=TOPV.foot[h];if(f>0.01){busy=true;TOPV.foot[h]=f*.8;}else TOPV.foot[h]=0;
+    const el=TP.foot[h];if(el)el.setAttribute('transform',`translate(0 ${(-9*TOPV.foot[h]).toFixed(1)})`);});
+  TOPV.lt=ts;return busy;
+}
+function topRun(){if(TOPV.run)return;TOPV.run=true;(function lp(ts){const b=topFrame(ts);if(b||E.playing)requestAnimationFrame(lp);else TOPV.run=false;})(performance.now());}
+function topHit(items,stkc){
+  if(!TP.arm.L||!$('sMain').classList.contains('lane'))return;
+  const now=performance.now()/1000,hn=items.filter(x=>x.k!=='bd'&&x.k!=='b2'&&x.k!=='hp'&&TPT[TPALIAS[x.k]||x.k]),pick={};
+  if(hn.length===1){const x=hn[0];let h=(stkc==='R'||stkc==='L')?stkc:(HAND_R.includes(x.k)?'R':(TOPV.last==='R'?'L':'R'));pick[x.k]=h;TOPV.last=h;}
+  else if(hn.length>1){const used={};hn.forEach(x=>{let h=HAND_R.includes(x.k)?'R':'L';if(used[h])h=h==='R'?'L':'R';if(!used[h]){used[h]=1;pick[x.k]=h;}});}
+  Object.keys(pick).forEach(k=>{const h=pick[k],H=TOPV.H[h],pk=TPALIAS[k]||k,T=TPT[pk],v=items.find(i=>i.k===k).v;
+    const S=TSH[h],dx=T[0]-S[0],dy=T[1]-S[1],d=Math.hypot(dx,dy)||1;
+    H.from=H.cur.slice();H.to=[T[0],T[1]];H.rest=[T[0]-dx/d*22,T[1]-dy/d*22];H.t0=now;H.t1=now+.07;H.fired=false;H.k=pk;H.a=v===3?.45:v===2?1.25:.95;});
+  items.forEach(({k,v})=>{const a=v===3?.45:v===2?1.25:.95;
+    if(k==='bd'||k==='b2'){TOPV.foot.R=1;TOPV.amp.bd=Math.max(TOPV.amp.bd||0,a);TOPV.amp.bp=Math.max(TOPV.amp.bp||0,a);}
+    if(k==='hp'){TOPV.foot.L=1;TOPV.amp.hp=Math.max(TOPV.amp.hp||0,a);}});
+  topRun();
+}
+/* view mode: lane (like a rhythm game, with the drummer from above) or staff */
+function applyPlayMode(){
+  let m='lane';try{m=localStorage.getItem('dcs.view')||'lane';}catch(_){}
+  $('sMode').value=m;$('sMain').classList.toggle('lane',m==='lane');
+  const b=$('sModeBtn');b.textContent=m==='lane'?'🎼 บรรทัด':'🎯 แถบเลน';
+  const k=$('sKidBtn');k.title=m==='lane'?'แสดง/ซ่อนมือกลอง':'แสดง/ซ่อนกลองตัวอย่าง';
+  if(m==='lane'){if(!TP.arm.L)topInit();else topFrame(performance.now());}
+}
+$('sModeBtn').onclick=()=>{let m=$('sMode').value==='lane'?'staff':'lane';try{localStorage.setItem('dcs.view',m);}catch(_){}applyPlayMode();};
+const _sv0=setView;setView=function(v){_sv0(v);if(v==='play')applyPlayMode();};
 
 const _spu=setPlayUI;setPlayUI=function(on){_spu(on);syncScrollUI();};
 const _sbu=syncBpmUI;syncBpmUI=function(){_sbu();syncScrollUI();};
