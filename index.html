@@ -1857,9 +1857,9 @@ $('sStudent').onclick=()=>$('studentBtn').click();$('sClick').onclick=()=>$('cli
 $('sBack').onclick=()=>goHome();$('sKidBtn').onclick=()=>{const k=$('sMain').classList.contains('lane')?$('sTop'):$('sKid');k.classList.toggle('off');$('sKidBtn').style.opacity=k.classList.contains('off')?.5:1;};$('sNext').onclick=playNext;
 
 /* ===== Top-down kit with a human drummer (lane mode) ===== */
-const TPT={t1:[155,199,27],sd:[172,255,26],ft:[266,272,33],hh:[102,257,27],cr:[99,185,38],sp:[150,172,20],c2:[252,190,36],rd:[312,222,34],ch:[326,290,32]};
+const TPT={t1:[156,205,25],t2:[224,205,25],sd:[178,304,26],ft:[268,286,33],hh:[104,268,27],cr:[100,212,36],sp:[136,182,19],c2:[270,170,36],rd:[322,228,33],ch:[324,302,31]};
 const TH_R=['hh','oh','rd','c2','ch','ft'];
-const TPALIAS={cs:'sd',oh:'hh',t2:'t1',cb:'hh'};
+const TPALIAS={cs:'sd',oh:'hh',cb:'hh'};
 const TSH={L:[142,346],R:[238,346]},TEA={L:[112,376],R:[268,376]},TLS=38;
 const TOPV={run:false,amp:{},last:'L',foot:{R:0,L:0},fx:0,b2t:-9,H:{L:null,R:null}};
 function topSvg(){
@@ -1892,19 +1892,19 @@ function topSvg(){
   <pattern id="tpPlaid" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#b5122e"/><rect x="3" width="5" height="16" fill="#140c12" opacity=".8"/><rect y="3" width="16" height="5" fill="#140c12" opacity=".8"/><rect x="11" width="1.3" height="16" fill="#ffd9e3" opacity=".55"/><rect y="11" width="16" height="1.3" fill="#ffd9e3" opacity=".55"/></pattern></defs>
   <rect width="380" height="440" fill="#120a1f"/>
   <circle cx="190" cy="236" r="212" fill="url(#tpFloor)" stroke="#ffe3f0" stroke-width="7" opacity=".95"/><circle cx="190" cy="236" r="196" fill="none" stroke="#ff4fa8" stroke-width="3" opacity=".8"/>
-  <g class="tpp" data-k="bd" data-x="224" data-y="173"><circle class="gl" cx="224" cy="173" r="76" fill="${KC.bd}" opacity="0"/>
-   <rect x="182" y="126" width="84" height="95" rx="9" fill="#18B8A0" stroke="#0c0710" stroke-width="1.5"/><rect x="180" y="124" width="88" height="10" rx="4" fill="#d9dde6"/><rect x="180" y="213" width="88" height="10" rx="4" fill="#d9dde6"/>
-   <rect x="192" y="140" width="9" height="66" rx="4" fill="#fff" opacity=".2"/><circle cx="224" cy="150" r="7" fill="#c8ccd6" stroke="#6b6577"/>${[142,173,204].map(y=>`<rect x="178" y="${y-4}" width="6" height="8" rx="2" fill="#c8ccd6"/><rect x="264" y="${y-4}" width="6" height="8" rx="2" fill="#c8ccd6"/>`).join('')}</g>
-  <path d="M212 221 L212 230M236 221 L236 230" stroke="#6b6577" stroke-width="3" stroke-linecap="round"/>
-  <path d="M102 257 L132 228" stroke="#9aa0aa" stroke-width="3"/><path d="M102 257 L88 272M102 257 L116 274M102 257 L82 252" stroke="#9aa0aa" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-  <path d="M158 406 Q104 346 132 280" fill="none" stroke="#1d1b2b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 406 Q104 346 132 280" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-  <path d="M222 406 Q284 346 236 280" fill="none" stroke="#1d1b2b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 406 Q284 346 236 280" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <g class="tpp" data-k="bd" data-x="190" data-y="166"><circle class="gl" cx="190" cy="166" r="76" fill="${KC.bd}" opacity="0"/>
+   <rect x="148" y="118" width="84" height="95" rx="9" fill="#18B8A0" stroke="#0c0710" stroke-width="1.5"/><rect x="146" y="116" width="88" height="10" rx="4" fill="#d9dde6"/><rect x="146" y="205" width="88" height="10" rx="4" fill="#d9dde6"/>
+   <rect x="158" y="132" width="9" height="66" rx="4" fill="#fff" opacity=".2"/><circle cx="190" cy="140" r="7" fill="#c8ccd6" stroke="#6b6577"/>${[134,166,198].map(y=>`<rect x="144" y="${y-4}" width="6" height="8" rx="2" fill="#c8ccd6"/><rect x="230" y="${y-4}" width="6" height="8" rx="2" fill="#c8ccd6"/>`).join('')}</g>
+  <path d="M178 214 L178 224M202 214 L202 224" stroke="#6b6577" stroke-width="3" stroke-linecap="round"/>
+  <path d="M104 268 L154 230" stroke="#9aa0aa" stroke-width="3"/><path d="M104 268 L90 284M104 268 L118 286M104 268 L84 264" stroke="#9aa0aa" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <path d="M158 406 Q104 350 154 282" fill="none" stroke="#1d1b2b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 406 Q104 350 154 282" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M222 406 Q276 350 202 282" fill="none" stroke="#1d1b2b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 406 Q276 350 202 282" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
   <ellipse cx="190" cy="410" rx="42" ry="28" fill="#241c2e" stroke="#ff4fa8" stroke-width="1.5" opacity=".95"/>
-  ${drum('sd')}${drum('ft')}${drum('t1')}
-  <g class="tpp" data-k="hp" data-x="132" data-y="249"><rect x="122" y="222" width="20" height="54" rx="5" fill="#2b2433" stroke="#E8C34A" stroke-width="1.3"/><rect x="125" y="226" width="14" height="10" rx="3" fill="#E8C34A" opacity=".5"/><rect class="gl" x="116" y="218" width="32" height="62" rx="8" fill="${KC.hp}" opacity="0"/></g>
-  <g class="tpp" data-k="b2p" data-x="212" data-y="249"><rect x="202" y="222" width="20" height="54" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="205" y="226" width="14" height="10" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="196" y="218" width="32" height="62" rx="8" fill="${KC.bd}" opacity="0"/></g>
-  <g class="tpp" data-k="bp" data-x="236" data-y="249"><rect x="226" y="222" width="20" height="54" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="229" y="226" width="14" height="10" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="220" y="218" width="32" height="62" rx="8" fill="${KC.bd}" opacity="0"/></g>
-  ${shoe('L',132,252)}${shoe('R',236,252)}
+  ${drum('sd')}${drum('ft')}${drum('t1')}${drum('t2')}
+  <g class="tpp" data-k="hp" data-x="154" data-y="252"><rect x="144" y="225" width="20" height="54" rx="5" fill="#2b2433" stroke="#E8C34A" stroke-width="1.3"/><rect x="147" y="229" width="14" height="10" rx="3" fill="#E8C34A" opacity=".5"/><rect class="gl" x="138" y="221" width="32" height="62" rx="8" fill="${KC.hp}" opacity="0"/></g>
+  <g class="tpp" data-k="b2p" data-x="178" data-y="252"><rect x="168" y="225" width="20" height="54" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="171" y="229" width="14" height="10" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="162" y="221" width="32" height="62" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  <g class="tpp" data-k="bp" data-x="202" data-y="252"><rect x="192" y="225" width="20" height="54" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="195" y="229" width="14" height="10" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="186" y="221" width="32" height="62" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  ${shoe('L',154,255)}${shoe('R',202,255)}
   ${cym('hh')}${cym('sp')}${cym('cr')}${cym('c2')}${cym('rd')}${cym('ch')}
   <g id="tpBody" transform="translate(0 26)"><ellipse cx="190" cy="344" rx="70" ry="32" fill="url(#tpPlaid)" stroke="#0c0710" stroke-width="1.5"/><path d="M160 338 Q190 322 220 338 Q190 366 160 338Z" fill="#17131c" opacity=".9"/><path d="M190 320 L190 366" stroke="#0c0710" stroke-width="1.5" opacity=".5"/>
    <circle cx="168" cy="356" r="5" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/><circle cx="212" cy="356" r="5" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/>
@@ -1960,7 +1960,7 @@ function topFrame(ts){
     else if(a){TOPV.amp[k]=0;P_.g.removeAttribute('transform');if(P_.gl)P_.gl.setAttribute('opacity',0);}});
   ['L','R'].forEach(h=>{const f=TOPV.foot[h];if(f>0.01){busy=true;TOPV.foot[h]=f*.8;}else TOPV.foot[h]=0;
     const el=TP.foot[h];if(el){const fx=h==='L'?TOPV.fx:0;el.setAttribute('transform',`translate(${fx.toFixed(1)} ${(-9*TOPV.foot[h]).toFixed(1)})`);}});
-  {const tg=(performance.now()/1000-TOPV.b2t<.8)?80:0,d=tg-TOPV.fx;if(Math.abs(d)>.3){TOPV.fx+=d*.35;busy=true;}else TOPV.fx=tg;}
+  {const tg=(performance.now()/1000-TOPV.b2t<.8)?24:0,d=tg-TOPV.fx;if(Math.abs(d)>.3){TOPV.fx+=d*.35;busy=true;}else TOPV.fx=tg;}
   TOPV.lt=ts;return busy;
 }
 function topRun(){if(TOPV.run)return;TOPV.run=true;(function lp(ts){const b=topFrame(ts);if(b||E.playing)requestAnimationFrame(lp);else TOPV.run=false;})(performance.now());}
