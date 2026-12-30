@@ -1857,7 +1857,7 @@ $('sStudent').onclick=()=>$('studentBtn').click();$('sClick').onclick=()=>$('cli
 $('sBack').onclick=()=>goHome();$('sKidBtn').onclick=()=>{const k=$('sMain').classList.contains('lane')?$('sTop'):$('sKid');k.classList.toggle('off');$('sKidBtn').style.opacity=k.classList.contains('off')?.5:1;};$('sNext').onclick=playNext;
 
 /* ===== Top-down kit with a human drummer (lane mode) ===== */
-const TPT={t1:[160,146,26],t2:[222,146,26],sd:[136,250,28],ft:[296,248,34],hh:[52,238,30],cr:[78,150,35],rd:[302,160,36],c2:[238,96,26],sp:[138,96,16],ch:[338,206,20],cb:[191,118,9]};
+const TPT={t1:[160,146,26],t2:[222,146,26],sd:[190,266,27],ft:[280,256,32],hh:[104,250,28],cr:[96,176,30],rd:[290,186,32],c2:[240,100,24],sp:[140,100,15],ch:[338,198,17],cb:[191,118,9]};
 const TPALIAS={cs:'sd',oh:'hh'};
 const TSH={L:[142,330],R:[238,330]},TL1=62,TL2=60,TLS=40;
 const TOPV={run:false,amp:{},last:'L',foot:{R:0,L:0},H:{L:null,R:null}};
@@ -1871,14 +1871,17 @@ function topSvg(){
     return `<g class="tpp" data-k="${k}" data-x="${x}" data-y="${y}" data-cym="1"><circle class="gl" cx="${x}" cy="${y}" r="${r+12}" fill="${col}" opacity="0"/>
     <circle cx="${x}" cy="${y}" r="${r}" fill="url(#tpBrass)" stroke="#7a5714" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="${r*.78}" fill="none" stroke="#fff" stroke-opacity=".28"/>
     <circle cx="${x}" cy="${y}" r="${r*.55}" fill="none" stroke="#7a5714" stroke-opacity=".35"/><circle cx="${x}" cy="${y}" r="${r*.22}" fill="url(#tpBell)" stroke="#7a5714" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="2" fill="#3a2a10"/></g>`;};
-  const arm=h=>{const inn=h==='L'?1:-1;
+  const arm=h=>{const inn=h==='L'?1:-1,o=-inn;
+    const fing=(x,y1,y2,w)=>`<rect x="${x-w/2}" y="${Math.min(y1,y2)}" width="${w}" height="${Math.abs(y2-y1)}" rx="${w/2}" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/>`;
     return `<g id="tpa${h}"><line class="sl" stroke="url(#tpPlaid)" stroke-linecap="round"/><line class="fa" stroke="url(#tpPlaid)" stroke-linecap="round"/><line class="cf" stroke="#6e0d20" stroke-linecap="round"/><line class="sk2" stroke="#F7D9C4" stroke-linecap="round"/><line class="wb" stroke="#ff4fa8" stroke-linecap="round"/>
     <ellipse class="shd" rx="6" ry="3" fill="#000" opacity="0"/>
     <line class="sk0" stroke="#0c0710" stroke-opacity=".5" stroke-linecap="round"/><line class="sk" stroke="#f1dfbd" stroke-linecap="round"/><circle class="tip" fill="#8a6238"/>
-    <g class="hp"><ellipse cx="0" cy="0" rx="12.5" ry="9.5" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".9"/><path d="M-9 -5 Q-11 0 -9 5" fill="none" stroke="#cf9f84" stroke-width=".8"/></g>
-    <g class="hf">${[-6,-2,2,6].map(y=>`<ellipse cx="9.5" cy="${y}" rx="4" ry="2.5" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/>`).join('')}
-    <path d="M4 -6L12 -6M4 -2L12 -2M4 2L12 2M4 6L12 6" stroke="#cf9f84" stroke-width=".7" opacity=".7"/>
-    <ellipse cx="6" cy="${inn*8}" rx="8.5" ry="3.3" transform="rotate(${inn*14} 6 ${inn*8})" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/></g></g>`;};
+    <g class="hp"><ellipse cx="-3" cy="0" rx="11.5" ry="9" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".9"/>
+      ${fing(-9,o*9.5,o*2,4.6)}${fing(-4,o*10,o*2.5,4.6)}${fing(1,o*10,o*2.5,4.6)}
+      ${fing(6.5,o*10,inn*3.2,5.4)}
+      <path d="M-6 ${inn*6.5} L12 ${inn*3.4}" stroke="#F7D9C4" stroke-width="5.6" stroke-linecap="round"/><path d="M-6 ${inn*6.5} L12 ${inn*3.4}" stroke="#cf9f84" stroke-width="5.6" stroke-linecap="round" stroke-opacity=".0"/>
+      <circle cx="12" cy="${inn*3.4}" r="2.8" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".7"/></g>
+    <g class="hf"></g></g>`;};
   const shoe=(h,x,y)=>`<g id="tpf${h}"><rect x="${x-12}" y="${y-20}" width="24" height="44" rx="11" fill="#fff" stroke="#cfc6d3" stroke-width="1.2"/><rect x="${x-12}" y="${y-20}" width="24" height="15" rx="7" fill="#efeaf2"/><path d="M${x-6} ${y-1}h12M${x-6} ${y+6}h12M${x-6} ${y+13}h12" stroke="#ff4fa8" stroke-width="1.6" stroke-linecap="round"/><rect x="${x-12}" y="${y+18}" width="24" height="6" rx="3" fill="#1b1520"/></g>`;
   return `<svg viewBox="0 0 380 440" preserveAspectRatio="xMidYMid meet" role="img" aria-label="กลองชุดมองจากด้านบน มีมือกลองตีตามโน้ต">
   <defs><radialGradient id="tpBrass" cx=".38" cy=".32" r=".9"><stop offset="0" stop-color="#fff0a6"/><stop offset=".45" stop-color="#e3b73f"/><stop offset="1" stop-color="#a87a1d"/></radialGradient>
@@ -1891,15 +1894,15 @@ function topSvg(){
   <g class="tpp" data-k="bd" data-x="190" data-y="128"><circle class="gl" cx="190" cy="128" r="78" fill="${KC.bd}" opacity="0"/>
    <rect x="152" y="75" width="76" height="106" rx="9" fill="#E6177A" stroke="#0c0710" stroke-width="1.5"/><rect x="150" y="73" width="80" height="10" rx="4" fill="#141016"/><rect x="150" y="173" width="80" height="10" rx="4" fill="#141016"/>
    <rect x="160" y="87" width="9" height="82" rx="4" fill="#fff" opacity=".18"/>${[87,128,169].map(y=>`<circle cx="152" cy="${y}" r="2.6" fill="#d9dde6"/><circle cx="228" cy="${y}" r="2.6" fill="#d9dde6"/>`).join('')}</g>
-  <rect x="166" y="181" width="52" height="8" rx="3" fill="#15111a" stroke="#6b6577"/>
-  <g class="tpp" data-k="b2p" data-x="178" data-y="214"><rect x="166" y="190" width="24" height="48" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect class="gl" x="160" y="186" width="36" height="56" rx="8" fill="${KC.bd}" opacity="0"/></g>
-  <g class="tpp" data-k="bp" data-x="208" data-y="214"><rect x="196" y="190" width="24" height="48" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect class="gl" x="190" y="186" width="36" height="56" rx="8" fill="${KC.bd}" opacity="0"/></g>
-  <g class="tpp" data-k="hp" data-x="66" data-y="326"><rect x="52" y="302" width="28" height="48" rx="6" fill="#2b2433" stroke="#E8C34A" stroke-width="1.4"/><rect class="gl" x="46" y="296" width="40" height="60" rx="9" fill="${KC.hp}" opacity="0"/></g>
-  <path d="M66 302 L54 266" stroke="#9aa0aa" stroke-width="3"/>
-  <path d="M166 382 Q142 316 178 238" fill="none" stroke="#1d1b2b" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M166 382 Q142 316 178 238" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-  <path d="M214 382 Q242 316 208 238" fill="none" stroke="#1d1b2b" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 382 Q242 316 208 238" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <rect x="158" y="181" width="64" height="8" rx="3" fill="#15111a" stroke="#6b6577"/>
+  <g class="tpp" data-k="b2p" data-x="164" data-y="216"><rect x="152" y="192" width="24" height="48" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect class="gl" x="146" y="188" width="36" height="56" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  <g class="tpp" data-k="bp" data-x="216" data-y="216"><rect x="204" y="192" width="24" height="48" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect class="gl" x="198" y="188" width="36" height="56" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  <path d="M104 262 L96 318" stroke="#9aa0aa" stroke-width="3"/><path d="M96 318 L78 334M96 318 L114 334M96 318 L96 338" stroke="#9aa0aa" stroke-width="2.4" stroke-linecap="round"/>
+  <g class="tpp" data-k="hp" data-x="96" data-y="330"><rect x="88" y="318" width="16" height="30" rx="4" fill="#2b2433" stroke="#E8C34A" stroke-width="1.2"/><rect class="gl" x="82" y="312" width="28" height="42" rx="8" fill="${KC.hp}" opacity="0"/></g>
+  <path d="M162 386 Q136 322 164 240" fill="none" stroke="#1d1b2b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M162 386 Q136 322 164 240" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M218 386 Q244 322 216 240" fill="none" stroke="#1d1b2b" stroke-width="32" stroke-linecap="round" stroke-linejoin="round"/><path d="M218 386 Q244 322 216 240" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
   <ellipse cx="190" cy="388" rx="42" ry="30" fill="#241c2e" stroke="#ff4fa8" stroke-width="1.5" opacity=".95"/>
-  ${shoe('L',178,218)}${shoe('R',208,218)}
+  ${shoe('L',164,220)}${shoe('R',216,220)}
   ${drum('sd')}${drum('ft')}${drum('t1')}${drum('t2')}
   <g class="tpp" data-k="cb" data-x="191" data-y="118"><circle class="gl" cx="191" cy="118" r="20" fill="${KC.cb}" opacity="0"/><circle cx="191" cy="118" r="9" fill="#d9a62e" stroke="#7a5714"/></g>
   ${cym('hh')}${cym('cr')}${cym('rd')}${cym('c2')}${cym('sp')}${cym('ch')}
@@ -1917,15 +1920,15 @@ function topInit(){
   box.querySelectorAll('.tpp').forEach(g=>{TP.pad[g.dataset.k]={g,x:+g.dataset.x,y:+g.dataset.y,cym:!!g.dataset.cym,gl:g.querySelector('.gl')};});
   ['L','R'].forEach(h=>{const g=box.querySelector('#tpa'+h),q=s=>g.querySelector(s);
     TP.arm[h]={sl:q('.sl'),fa:q('.fa'),cf:q('.cf'),sk2:q('.sk2'),wb:q('.wb'),hp:q('.hp'),hf:q('.hf'),shd:q('.shd'),sk0:q('.sk0'),sk:q('.sk'),tip:q('.tip')};
-    const rest=h==='L'?[TPT.sd[0]-4,TPT.sd[1]+8]:[TPT.sd[0]+34,TPT.sd[1]+6];
+    const rest=h==='L'?[TPT.sd[0]-12,TPT.sd[1]+6]:[TPT.sd[0]+12,TPT.sd[1]+6];
     TOPV.H[h]={cur:rest.slice(),from:rest.slice(),to:rest.slice(),rest:rest.slice(),t0:0,t1:0,fired:true,k:null,lift:.8,l0:.8};});
   TP.foot={L:box.querySelector('#tpfL'),R:box.querySelector('#tpfR')};
   topFrame(performance.now());
 }
 function topPose(h,tip,lift){
   const A=TP.arm[h],S=TSH[h],dx=tip[0]-S[0],dy=tip[1]-S[1],d=Math.hypot(dx,dy)||1,u=[dx/d,dy/d],ang=Math.atan2(u[1],u[0])*180/Math.PI;
-  const hd=clamp(d-TLS,38,TL1+TL2-10)-lift*6,H=[S[0]+u[0]*hd,S[1]+u[1]*hd],dir=h==='L'?-1:1;
-  const mx0=(S[0]+H[0])/2,my0=(S[1]+H[1])/2,bend=14+12*(1-hd/130),px=-u[1],py=u[0];
+  const hd=Math.max(38,d-TLS)-lift*6,H=[S[0]+u[0]*hd,S[1]+u[1]*hd],dir=h==='L'?-1:1;
+  const mx0=(S[0]+H[0])/2,my0=(S[1]+H[1])/2,bend=Math.max(7,14+12*(1-hd/130)),px=-u[1],py=u[0];
   const ea=[mx0+px*bend,my0+py*bend],eb=[mx0-px*bend,my0-py*bend],sc=q=>(q[0]-190)*dir+(q[1]-300)*.5;
   const e=sc(ea)>sc(eb)?ea:eb;
   const set=(el,x1,y1,x2,y2,w)=>{el.setAttribute('x1',x1);el.setAttribute('y1',y1);el.setAttribute('x2',x2);el.setAttribute('y2',y2);el.setAttribute('stroke-width',w);};
@@ -1935,7 +1938,7 @@ function topPose(h,tip,lift){
   set(A.fa,e[0],e[1],mx,my,17);set(A.cf,mx,my,mx+fu[0]*6,my+fu[1]*6,19);set(A.sk2,mx+fu[0]*4,my+fu[1]*4,fx,fy,13);
   set(A.wb,fx-fu[0]*8,fy-fu[1]*8,fx-fu[0]*3,fy-fu[1]*3,14);
   const tr=`translate(${H[0].toFixed(1)} ${H[1].toFixed(1)}) rotate(${ang.toFixed(1)})`;A.hp.setAttribute('transform',tr);A.hf.setAttribute('transform',tr);
-  const bx=H[0]-u[0]*15,by=H[1]-u[1]*15,tx=tip[0]-u[0]*lift*9,ty=tip[1]-u[1]*lift*9,sw=4.4*(1+.18*lift);
+  const o_=h==='L'?-1:1,bx=H[0]-u[0]*14+(-u[1])*o_*6,by=H[1]-u[1]*14+u[0]*o_*6,tx=tip[0]-u[0]*lift*9,ty=tip[1]-u[1]*lift*9,sw=4.4*(1+.18*lift);
   set(A.sk0,bx,by,tx,ty,sw+2.6);set(A.sk,bx,by,tx,ty,sw);
   A.tip.setAttribute('cx',tx);A.tip.setAttribute('cy',ty);A.tip.setAttribute('r',(3+1.8*lift).toFixed(1));
   A.shd.setAttribute('cx',tip[0]);A.shd.setAttribute('cy',tip[1]+3);A.shd.setAttribute('opacity',(lift*.28).toFixed(2));
