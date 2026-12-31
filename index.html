@@ -1857,7 +1857,7 @@ $('sStudent').onclick=()=>$('studentBtn').click();$('sClick').onclick=()=>$('cli
 $('sBack').onclick=()=>goHome();$('sKidBtn').onclick=()=>{const k=$('sMain').classList.contains('top')?$('sTop'):$('sKid');k.classList.toggle('off');$('sKidBtn').style.opacity=k.classList.contains('off')?.5:1;};$('sNext').onclick=playNext;
 
 /* ===== Top-down kit with a human drummer (lane mode) ===== */
-const TPT={t1:[156,196,25],t2:[224,196,25],sd:[152,290,26],ft:[258,258,33],hh:[88,242,26],cr:[96,190,35],sp:[132,168,18],c2:[262,172,35],rd:[306,224,33],ch:[306,290,30]};
+const TPT={t1:[156,196,25],t2:[224,196,25],sd:[152,290,26],ft:[258,258,33],hh:[74,240,26],cr:[96,190,35],sp:[132,168,18],c2:[262,172,35],rd:[306,224,33],ch:[306,290,30]};
 const TH_R=['hh','oh','rd','c2','ch','ft'];
 const TPALIAS={cs:'sd',oh:'hh',cb:'hh'};
 const TSH={L:[142,340],R:[238,340]},TEA={L:[108,350],R:[272,350]},TLS=30;
@@ -1898,16 +1898,16 @@ function topSvg(){
    <rect x="148" y="110" width="84" height="95" rx="9" fill="#18B8A0" stroke="#0c0710" stroke-width="1.5"/><rect x="146" y="108" width="88" height="10" rx="4" fill="#d9dde6"/><rect x="146" y="197" width="88" height="10" rx="4" fill="#d9dde6"/>
    <rect x="158" y="124" width="9" height="66" rx="4" fill="#fff" opacity=".2"/><circle cx="190" cy="132" r="7" fill="#c8ccd6" stroke="#6b6577"/>${[126,158,190].map(y=>`<rect x="144" y="${y-4}" width="6" height="8" rx="2" fill="#c8ccd6"/><rect x="230" y="${y-4}" width="6" height="8" rx="2" fill="#c8ccd6"/>`).join('')}</g>
   </g>
-  <path d="M156 222 L156 230M184 222 L184 230" stroke="#6b6577" stroke-width="3" stroke-linecap="round"/>
-  <path d="M88 242 L122 234" stroke="#9aa0aa" stroke-width="3"/><path d="M88 242 L74 258M88 242 L102 260M88 242 L68 238" stroke="#9aa0aa" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-  <path d="M158 396 Q104 346 120 286" fill="none" stroke="#0c0710" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 396 Q104 346 120 286" fill="none" stroke="#3a4a7a" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 396 Q104 346 120 286" fill="none" stroke="#6275b0" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-  <path d="M222 396 Q250 346 184 286" fill="none" stroke="#0c0710" stroke-width="35" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 396 Q250 346 184 286" fill="none" stroke="#3a4a7a" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 396 Q250 346 184 286" fill="none" stroke="#6275b0" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+  <path d="M146 222 L146 230M174 222 L174 230" stroke="#6b6577" stroke-width="3" stroke-linecap="round"/>
+  <path d="M74 240 L112 234" stroke="#9aa0aa" stroke-width="3"/><path d="M74 240 L60 256M74 240 L88 258M74 240 L54 236" stroke="#9aa0aa" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <path d="M164 404 L108 334" fill="none" stroke="#0c0710" stroke-width="33" stroke-linecap="round"/><path d="M108 334 L110 268" fill="none" stroke="#0c0710" stroke-width="26" stroke-linecap="round"/><path d="M164 404 L108 334" fill="none" stroke="#3a4a7a" stroke-width="29" stroke-linecap="round"/><path d="M108 334 L110 268" fill="none" stroke="#3a4a7a" stroke-width="22" stroke-linecap="round"/><path d="M164 404 L108 334" fill="none" stroke="#6275b0" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="108" cy="334" r="12" fill="#4a5c92" stroke="#0c0710" stroke-width="1.2"/><circle cx="108" cy="334" r="6" fill="#5b6fa8" opacity=".8"/>
+  <path d="M216 404 L190 332" fill="none" stroke="#0c0710" stroke-width="33" stroke-linecap="round"/><path d="M190 332 L174 268" fill="none" stroke="#0c0710" stroke-width="26" stroke-linecap="round"/><path d="M216 404 L190 332" fill="none" stroke="#3a4a7a" stroke-width="29" stroke-linecap="round"/><path d="M190 332 L174 268" fill="none" stroke="#3a4a7a" stroke-width="22" stroke-linecap="round"/><path d="M216 404 L190 332" fill="none" stroke="#6275b0" stroke-width="3" stroke-linecap="round" opacity=".6"/><circle cx="190" cy="332" r="12" fill="#4a5c92" stroke="#0c0710" stroke-width="1.2"/><circle cx="190" cy="332" r="6" fill="#5b6fa8" opacity=".8"/>
   <ellipse cx="190" cy="400" rx="42" ry="28" fill="#241c2e" stroke="#ff4fa8" stroke-width="1.5" opacity=".95"/>
   ${drum('sd')}${drum('ft')}${drum('t1')}${drum('t2')}
-  <g class="tpp" data-k="hp" data-x="110" data-y="250"><rect x="110" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#E8C34A" stroke-width="1.3"/><rect x="113" y="232" width="14" height="9" rx="3" fill="#E8C34A" opacity=".5"/><rect class="gl" x="104" y="224" width="32" height="52" rx="8" fill="${KC.hp}" opacity="0"/></g>
-  <g class="tpp" data-k="b2p" data-x="156" data-y="250"><rect x="140" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="149" y="232" width="14" height="9" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="140" y="224" width="32" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
-  <g class="tpp" data-k="bp" data-x="184" data-y="250"><rect x="174" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="177" y="232" width="14" height="9" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="168" y="224" width="32" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
-  ${shoe('L',120,250)}${shoe('R',184,250)}
+  <g class="tpp" data-k="hp" data-x="110" data-y="250"><rect x="100" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#E8C34A" stroke-width="1.3"/><rect x="103" y="232" width="14" height="9" rx="3" fill="#E8C34A" opacity=".5"/><rect class="gl" x="94" y="224" width="32" height="52" rx="8" fill="${KC.hp}" opacity="0"/></g>
+  <g class="tpp" data-k="b2p" data-x="146" data-y="250"><rect x="136" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.3"/><rect x="139" y="232" width="14" height="9" rx="3" fill="#ff4fa8" opacity=".5"/><rect class="gl" x="130" y="224" width="32" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  <g class="tpp" data-k="bp" data-x="174" data-y="250"><rect x="164" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.3"/><rect x="167" y="232" width="14" height="9" rx="3" fill="#ff4fa8" opacity=".5"/><rect class="gl" x="158" y="224" width="32" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  ${shoe('L',110,250)}${shoe('R',174,250)}
   ${cym('hh')}${cym('sp')}${cym('cr')}${cym('c2')}${cym('rd')}${cym('ch')}
   <g id="tpBody" transform="translate(0 16)"><ellipse cx="190" cy="344" rx="70" ry="32" fill="url(#tpPlaid)" stroke="#0c0710" stroke-width="1.5"/><path d="M160 338 Q190 322 220 338 Q190 366 160 338Z" fill="#17131c" opacity=".9"/><path d="M190 320 L190 366" stroke="#0c0710" stroke-width="1.5" opacity=".5"/>
    <circle cx="168" cy="356" r="5" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/><circle cx="212" cy="356" r="5" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/>
@@ -1931,14 +1931,16 @@ function topInit(){
 function topPose(h,tip,lift){
   /* forearm and stick are one straight line seen from above; the elbow stays near the body */
   const A=TP.arm[h],S=TSH[h],E0=TEA[h];
-  let dx=tip[0]-E0[0],dy=tip[1]-E0[1],dist=Math.hypot(dx,dy)||1,u=[dx/dist,dy/dist],E=E0;
-  if(dist>112)E=[tip[0]-u[0]*112,tip[1]-u[1]*112];else if(dist<56)E=[tip[0]-u[0]*56,tip[1]-u[1]*56];
-  dx=tip[0]-E[0];dy=tip[1]-E[1];const L=Math.hypot(dx,dy)||1;u=[dx/L,dy/L];
+  /* the elbow sits on a gentle outward bend between shoulder and stick tip, so the arm is one smooth reach */
+  let sx=tip[0]-S[0],sy=tip[1]-S[1];const sd=Math.hypot(sx,sy)||1,dr=[sx/sd,sy/sd],sg=h==='L'?-1:1,pp=[-dr[1]*sg,dr[0]*sg],th=.42,Lu=Math.max(26,Math.min(54,sd*.42));
+  let E=[S[0]+(dr[0]*Math.cos(th)+pp[0]*Math.sin(th))*Lu,S[1]+(dr[1]*Math.cos(th)+pp[1]*Math.sin(th))*Lu];
+  let dx=tip[0]-E[0],dy=tip[1]-E[1],L=Math.hypot(dx,dy)||1,u=[dx/L,dy/L];
+  if(L<58){E=[tip[0]-u[0]*58,tip[1]-u[1]*58];dx=tip[0]-E[0];dy=tip[1]-E[1];L=58;}
   const ang=Math.atan2(u[1],u[0])*180/Math.PI,tx=tip[0]-u[0]*lift*2,ty=tip[1]-u[1]*lift*2;
   const K=[tx-u[0]*TLS,ty-u[1]*TLS],Hc=[K[0]-u[0]*9,K[1]-u[1]*9],W=[Hc[0]-u[0]*9,Hc[1]-u[1]*9];
   const set=(el,x1,y1,x2,y2,w)=>{el.setAttribute('x1',x1);el.setAttribute('y1',y1);el.setAttribute('x2',x2);el.setAttribute('y2',y2);el.setAttribute('stroke-width',w);};
   set(A.sl,S[0],S[1],E[0],E[1],17);
-  const fdx=W[0]-E[0],fdy=W[1]-E[1],fl=Math.hypot(fdx,fdy)||1,fu=[fdx/fl,fdy/fl],mx=E[0]+fdx*.42,my=E[1]+fdy*.42;
+  const fdx=W[0]-E[0],fdy=W[1]-E[1],fl=Math.hypot(fdx,fdy)||1,fu=[fdx/fl,fdy/fl],kk=Math.min(.8,46/fl),mx=E[0]+fdx*kk,my=E[1]+fdy*kk;
   set(A.fa,E[0],E[1],mx,my,14);set(A.cf,mx,my,mx+fu[0]*6,my+fu[1]*6,15);set(A.sk2,mx+fu[0]*4,my+fu[1]*4,W[0]+u[0]*2,W[1]+u[1]*2,11);
   set(A.wb,W[0]-u[0]*6,W[1]-u[1]*6,W[0]-u[0]*1,W[1]-u[1]*1,12);
   A.hp.setAttribute('transform',`translate(${Hc[0].toFixed(1)} ${Hc[1].toFixed(1)}) rotate(${ang.toFixed(1)}) scale(${(.78*(1+.16*lift)).toFixed(3)})`);
