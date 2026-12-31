@@ -1857,7 +1857,7 @@ $('sStudent').onclick=()=>$('studentBtn').click();$('sClick').onclick=()=>$('cli
 $('sBack').onclick=()=>goHome();$('sKidBtn').onclick=()=>{const k=$('sMain').classList.contains('lane')?$('sTop'):$('sKid');k.classList.toggle('off');$('sKidBtn').style.opacity=k.classList.contains('off')?.5:1;};$('sNext').onclick=playNext;
 
 /* ===== Top-down kit with a human drummer (lane mode) ===== */
-const TPT={t1:[156,196,25],t2:[224,196,25],sd:[178,308,26],ft:[268,290,33],hh:[110,250,27],cr:[88,194,36],sp:[128,168,19],c2:[270,170,36],rd:[322,228,33],ch:[324,302,31]};
+const TPT={t1:[156,196,25],t2:[224,196,25],sd:[160,308,26],ft:[268,290,33],hh:[88,240,26],cr:[84,188,36],sp:[128,168,19],c2:[270,170,36],rd:[322,228,33],ch:[324,302,31]};
 const TH_R=['hh','oh','rd','c2','ch','ft'];
 const TPALIAS={cs:'sd',oh:'hh',cb:'hh'};
 const TSH={L:[142,346],R:[238,346]},TEA={L:[112,376],R:[268,376]},TLS=38;
@@ -1895,22 +1895,22 @@ function topSvg(){
   <g class="tpp" data-k="bd" data-x="190" data-y="158"><circle class="gl" cx="190" cy="158" r="76" fill="${KC.bd}" opacity="0"/>
    <rect x="148" y="110" width="84" height="95" rx="9" fill="#18B8A0" stroke="#0c0710" stroke-width="1.5"/><rect x="146" y="108" width="88" height="10" rx="4" fill="#d9dde6"/><rect x="146" y="197" width="88" height="10" rx="4" fill="#d9dde6"/>
    <rect x="158" y="124" width="9" height="66" rx="4" fill="#fff" opacity=".2"/><circle cx="190" cy="132" r="7" fill="#c8ccd6" stroke="#6b6577"/>${[126,158,190].map(y=>`<rect x="144" y="${y-4}" width="6" height="8" rx="2" fill="#c8ccd6"/><rect x="230" y="${y-4}" width="6" height="8" rx="2" fill="#c8ccd6"/>`).join('')}</g>
-  <path d="M178 206 L178 228M202 206 L202 228" stroke="#6b6577" stroke-width="3" stroke-linecap="round"/>
-  <path d="M110 250 L154 238" stroke="#9aa0aa" stroke-width="3"/><path d="M110 250 L96 266M110 250 L124 268M110 250 L90 246" stroke="#9aa0aa" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-  <path d="M158 406 Q104 350 154 286" fill="none" stroke="#1d1b2b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 406 Q104 350 154 286" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
-  <path d="M222 406 Q276 350 202 286" fill="none" stroke="#1d1b2b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 406 Q276 350 202 286" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M168 206 L168 228M192 206 L192 228" stroke="#6b6577" stroke-width="3" stroke-linecap="round"/>
+  <path d="M88 240 L130 234" stroke="#9aa0aa" stroke-width="3"/><path d="M88 240 L74 256M88 240 L102 258M88 240 L68 236" stroke="#9aa0aa" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+  <path d="M158 406 Q104 350 130 286" fill="none" stroke="#1d1b2b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M158 406 Q104 350 130 286" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  <path d="M222 406 Q250 350 192 286" fill="none" stroke="#1d1b2b" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M222 406 Q250 350 192 286" fill="none" stroke="#34304a" stroke-width="3" stroke-linecap="round" opacity=".8"/>
   <ellipse cx="190" cy="410" rx="42" ry="28" fill="#241c2e" stroke="#ff4fa8" stroke-width="1.5" opacity=".95"/>
   ${drum('sd')}${drum('ft')}${drum('t1')}${drum('t2')}
-  <g class="tpp" data-k="hp" data-x="154" data-y="250"><rect x="144" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#E8C34A" stroke-width="1.3"/><rect x="147" y="232" width="14" height="9" rx="3" fill="#E8C34A" opacity=".5"/><rect class="gl" x="138" y="224" width="32" height="52" rx="8" fill="${KC.hp}" opacity="0"/></g>
-  <g class="tpp" data-k="b2p" data-x="178" data-y="250"><rect x="168" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="171" y="232" width="14" height="9" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="162" y="224" width="32" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
-  <g class="tpp" data-k="bp" data-x="202" data-y="250"><rect x="192" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="195" y="232" width="14" height="9" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="186" y="224" width="32" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
-  ${shoe('L',178,250)}${shoe('R',202,250)}
+  <g class="tpp" data-k="hp" data-x="130" data-y="250"><rect x="120" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#E8C34A" stroke-width="1.3"/><rect x="123" y="232" width="14" height="9" rx="3" fill="#E8C34A" opacity=".5"/><rect class="gl" x="114" y="224" width="32" height="52" rx="8" fill="${KC.hp}" opacity="0"/></g>
+  <g class="tpp" data-k="b2p" data-x="168" data-y="250"><rect x="158" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="161" y="232" width="14" height="9" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="152" y="224" width="32" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  <g class="tpp" data-k="bp" data-x="192" data-y="250"><rect x="182" y="228" width="20" height="44" rx="5" fill="#2b2433" stroke="#ff4fa8" stroke-width="1.4"/><rect x="185" y="232" width="14" height="9" rx="3" fill="#ff4fa8" opacity=".55"/><rect class="gl" x="176" y="224" width="32" height="52" rx="8" fill="${KC.bd}" opacity="0"/></g>
+  ${shoe('L',130,250)}${shoe('R',192,250)}
   ${cym('hh')}${cym('sp')}${cym('cr')}${cym('c2')}${cym('rd')}${cym('ch')}
   <g id="tpBody" transform="translate(0 26)"><ellipse cx="190" cy="344" rx="70" ry="32" fill="url(#tpPlaid)" stroke="#0c0710" stroke-width="1.5"/><path d="M160 338 Q190 322 220 338 Q190 366 160 338Z" fill="#17131c" opacity=".9"/><path d="M190 320 L190 366" stroke="#0c0710" stroke-width="1.5" opacity=".5"/>
    <circle cx="168" cy="356" r="5" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/><circle cx="212" cy="356" r="5" fill="#F7D9C4" stroke="#cf9f84" stroke-width=".8"/>
    <path d="M158 348 Q190 284 222 348 Q190 326 158 348Z" fill="#0f0c14" stroke="#0c0710" stroke-width="1.2"/><path d="M168 343 Q190 303 212 343" fill="none" stroke="#ff4fa8" stroke-width="2" stroke-linecap="round" opacity=".9"/>
    <circle cx="190" cy="352" r="23" fill="#1a1620" stroke="#0c0710" stroke-width="1.3"/><path d="M190 330 L190 374M170 342 Q190 352 210 342M171 362 Q190 352 209 362M174 336 Q190 360 206 336" stroke="#0c0710" stroke-width="1.1" fill="none" opacity=".75"/>
-   <path d="M182 348l8-9 8 9-5 0 0 9-6 0 0-9z" fill="#ff4fa8" opacity=".95"/><circle cx="190" cy="352" r="3.4" fill="#ff4fa8"/></g>
+   <circle cx="190" cy="352" r="3.4" fill="#ff4fa8"/></g>
   ${arm('L')}${arm('R')}
   </svg>`;
 }
@@ -1960,7 +1960,7 @@ function topFrame(ts){
     else if(a){TOPV.amp[k]=0;P_.g.removeAttribute('transform');if(P_.gl)P_.gl.setAttribute('opacity',0);}});
   ['L','R'].forEach(h=>{const f=TOPV.foot[h];if(f>0.01){busy=true;TOPV.foot[h]=f*.8;}else TOPV.foot[h]=0;
     const el=TP.foot[h];if(el){const fx=h==='L'?TOPV.fx:0;el.setAttribute('transform',`translate(${fx.toFixed(1)} ${(-9*TOPV.foot[h]).toFixed(1)})`);}});
-  {const tn=performance.now()/1000,tg=(tn-TOPV.b2t<.8)?0:(tn-TOPV.hpt<.8?-24:0),d=tg-TOPV.fx;if(Math.abs(d)>.3){TOPV.fx+=d*.35;busy=true;}else TOPV.fx=tg;}
+  {const tn=performance.now()/1000,tg=(tn-TOPV.b2t<.8)?38:0,d=tg-TOPV.fx;if(Math.abs(d)>.3){TOPV.fx+=d*.35;busy=true;}else TOPV.fx=tg;}
   TOPV.lt=ts;return busy;
 }
 function topRun(){if(TOPV.run)return;TOPV.run=true;(function lp(ts){const b=topFrame(ts);if(b||E.playing)requestAnimationFrame(lp);else TOPV.run=false;})(performance.now());}
