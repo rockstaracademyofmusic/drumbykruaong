@@ -969,7 +969,7 @@ function stopPlay(){
   // silence anything already scheduled
   if(E.ctx){E.B.master.disconnect();E.B=makeBuses(E.ctx,M);}
   setPlayUI(false);showPlayhead(null);
-  ['L','R'].forEach(h=>{const H=TOPV.H[h];if(H&&H.nx){H.nx=null;H.to=H.cur.slice();H.t1=performance.now()/1000;}});TOPV.b2n=-9;
+  ['L','R'].forEach(h=>{const H=TOPV.H[h];if(H){H.nx=null;H.fired=true;topHold(H,performance.now()/1000);}});TOPV.b2n=-9;
 }
 function tick(){
   while(E.playing&&E.nextT<E.ctx.currentTime+.14)scheduleNext();
@@ -1868,7 +1868,7 @@ const TPT={t1:[168,160,20],t2:[230,160,22],sd:[152,221,26],ft:[262,230,31],hh:[6
 const TH_R=['hh','rd','c2','ch','ft'];
 const TPALIAS={cs:'sd',oh:'hh',cb:'hh'};
 const TBD={C:[168,322],S:{L:[128,318],R:[208,318]},E:{L:[100,340],R:[230,338]},stick:47,fore:62,upper:44};
-const TFT={hp:[108,262],b2:[134,252],bp:[200,228],kneeL:[104,290],kneeR:[205,274],hipL:[150,336],hipR:[186,336]};
+const TFT={hp:[108,262],b2:[134,252],bp:[200,228],kneeL:[104,290],kneeR:[205,274],hipL:[153,316],hipR:[183,316]};
 const TOPV={run:false,amp:{},last:'L',foot:{R:0,L:0},fx:0,b2t:-9,b2n:-9,H:{L:null,R:null}};
 /* outline of a limb: a tapered capsule from a (radius ra) to b (radius rb) */
 function tLimb(a,ra,b,rb){
@@ -1932,6 +1932,7 @@ function topSvg(){
    ${[172,200,228].map(x=>`<rect x="${x-2.5}" y="96" width="5" height="13" rx="2" fill="#c8ccd6" stroke="#4d4858" stroke-width=".6"/><rect x="${x-2.5}" y="159" width="5" height="13" rx="2" fill="#c8ccd6" stroke="#4d4858" stroke-width=".6"/>`).join('')}<path d="M200 130L176 152M200 130L224 152" stroke="#c8ccd6" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="130" r="5.5" fill="#eef0f5" stroke="#4d4858"/></g>
   ${drum('ft')}${drum('sd')}${drum('t1')}${drum('t2')}
   ${cym('hh')}${cym('sp')}${cym('cr')}${cym('ch')}${cym('c2')}${cym('rd')}
+  <g id="tpWaist"><path d="M${cx-33} ${cy-4}Q${cx} ${cy-14} ${cx+33} ${cy-4}Q${cx+38} ${cy+14} ${cx+27} ${cy+25}Q${cx} ${cy+33} ${cx-27} ${cy+25}Q${cx-38} ${cy+14} ${cx-33} ${cy-4}Z" fill="url(#tpPlaid)" stroke="#0c0710" stroke-width="1.5"/><path d="M${cx-24} ${cy+22}Q${cx} ${cy+29} ${cx+24} ${cy+22}" fill="none" stroke="#0c0710" stroke-width="1" opacity=".5"/></g>
   <g id="tpTorso"><path d="M${cx-38} ${cy-12}Q${cx} ${cy-27} ${cx+38} ${cy-12}Q${cx+50} ${cy+4} ${cx+36} ${cy+18}Q${cx} ${cy+29} ${cx-36} ${cy+18}Q${cx-50} ${cy+4} ${cx-38} ${cy-12}Z" fill="url(#tpPlaid)" stroke="#0c0710" stroke-width="1.5"/></g>
   ${arm('L')}${arm('R')}
   <g id="tpHeadG"><ellipse cx="2" cy="4" rx="24" ry="26" fill="#000" opacity=".25"/><ellipse cx="-21.5" cy="3" rx="4" ry="6" fill="#F3CDB2" stroke="#a9704f" stroke-width=".9"/><ellipse cx="21.5" cy="3" rx="4" ry="6" fill="#F3CDB2" stroke="#a9704f" stroke-width=".9"/>
@@ -1947,15 +1948,15 @@ function topInit(){
   ['L','R'].forEach(h=>{const g=box.querySelector('#tpa'+h),q=s=>g.querySelector(s),l=box.querySelector('#tpl'+h);
     TP.arm[h]={ao:q('.ao'),af:q('.af'),hi:q('.hi'),wb:q('.wb'),so:q('.so'),sf:q('.sf'),shd:q('.shd'),sk:q('.sk'),hp:q('.hp'),hu:q('.hu')};
     TP.leg[h]={o:l.querySelector('.o'),f:l.querySelector('.f'),h:l.querySelector('.h'),s:l.querySelector('.s'),k:l.querySelector('.k')};
-    const p=topAim('sd',h);TOPV.H[h]={cur:p.slice(),from:p.slice(),to:p.slice(),nx:null,nt:0,nl:.4,t0:0,t1:-9,fired:true,k:null,lift:.35,l0:.35};});
-  TP.foot={L:box.querySelector('#tpfL'),R:box.querySelector('#tpfR')};TP.torso=box.querySelector('#tpTorso');TP.head=box.querySelector('#tpHeadG');
+    const p=topAim('sd',h);TOPV.H[h]={cur:p.slice(),from:p.slice(),to:p.slice(),nx:null,nt:0,nl:.4,t0:0,t1:-9,fired:true,k:null,lift:.3,l0:.3,bl:.3};});
+  TP.foot={L:box.querySelector('#tpfL'),R:box.querySelector('#tpfR')};TP.torso=box.querySelector('#tpTorso');TP.waist=box.querySelector('#tpWaist');TP.head=box.querySelector('#tpHeadG');
   topFrame(performance.now());
 }
-/* where the tip lands: the centre of every drum (the two tips just clear each other), the bow of the hi-hat,
+/* where the tip lands: the centre of every drum (the two tips just clear each other), just off the hi-hat's bell toward the left leg,
    and the edge nearest the player on the other cymbals */
 function topAim(pk,h){
   const C=TPT[pk],S=TBD.S[h],s=h==='L'?-1:1;
-  if(pk==='hh')return [C[0]+13,C[1]-14+(s<0?10:0)];
+  if(pk==='hh')return s<0?[C[0]+5,C[1]+12]:[C[0]+8,C[1]+2];
   if(!CYMS.includes(pk))return [C[0]+2.6*s,C[1]-2.4];
   const ox=S[0]-C[0],oy=S[1]-C[1],d=Math.hypot(ox,oy)||1,off=C[2]*.62;
   return [C[0]+ox/d*off,C[1]+oy/d*off];
@@ -1965,15 +1966,17 @@ function topAim(pk,h){
 function topBody(tp,lf){
   const B=TBD,reach=B.stick+B.fore,lim=(v,m)=>Math.max(-m,Math.min(m,v));
   const elbow=(h,S,E0)=>{const t=tp[h],dx=t[0]-E0[0],dy=t[1]-E0[1],d=Math.hypot(dx,dy)||1,u=[dx/d,dy/d];return {E:[t[0]-u[0]*reach,t[1]-u[1]*reach],u};};
+  const e0=h=>{if(h==='L')return B.E.L;const q=Math.max(0,Math.min(1,(135-tp.R[0])/55));return [B.E.R[0],B.E.R[1]-30*q];};
   let lx=0,ly=0,tw=0;
-  ['L','R'].forEach(h=>{const S=B.S[h],r=elbow(h,S,B.E[h]),ex=r.E[0]-S[0],ey=r.E[1]-S[1],d=Math.hypot(ex,ey)||1,over=Math.max(0,d-B.upper);
+  ['L','R'].forEach(h=>{const S=B.S[h],r=elbow(h,S,e0(h)),ex=r.E[0]-S[0],ey=r.E[1]-S[1],d=Math.hypot(ex,ey)||1,over=Math.max(0,d-B.upper);
     lx+=ex/d*over*.55;ly+=ey/d*over*.55;tw+=(h==='R'?-1:1)*over*.45;});
   lx=lim(lx,16);ly=lim(ly,16);tw=lim(tw,14);
   const a=tw*Math.PI/180,c=Math.cos(a),s=Math.sin(a),mv=p=>[B.C[0]+(p[0]-B.C[0])*c-(p[1]-B.C[1])*s+lx,B.C[1]+(p[0]-B.C[0])*s+(p[1]-B.C[1])*c+ly];
+  TP.waist.setAttribute('transform',`translate(${(lx*.35).toFixed(1)} ${(ly*.35).toFixed(1)}) rotate(${(tw*.4).toFixed(1)} ${B.C[0]} ${B.C[1]+10})`);
   TP.torso.setAttribute('transform',`translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${tw.toFixed(1)} ${B.C[0]} ${B.C[1]})`);
   const mx=(tp.L[0]+tp.R[0])/2-B.C[0]-lx,my=B.C[1]+ly-(tp.L[1]+tp.R[1])/2,look=lim(Math.atan2(mx,Math.max(30,my))*180/Math.PI*.45,20);
   TP.head.setAttribute('transform',`translate(${(B.C[0]+lx*1.15).toFixed(1)} ${(B.C[1]-1+ly*1.15).toFixed(1)}) rotate(${look.toFixed(1)})`);
-  ['L','R'].forEach(h=>{const A=TP.arm[h],o=h==='R'?1:-1,S=mv(B.S[h]),t=tp[h],l=lf[h];let {E,u}=elbow(h,S,mv(B.E[h]));
+  ['L','R'].forEach(h=>{const A=TP.arm[h],o=h==='R'?1:-1,S=mv(B.S[h]),t=tp[h],l=lf[h];let {E,u}=elbow(h,S,mv(e0(h)));
     let ex=E[0]-S[0],ey=E[1]-S[1],d=Math.hypot(ex,ey)||1;const mxu=B.upper+8;
     if(d>mxu){E=[S[0]+ex/d*mxu,S[1]+ey/d*mxu];const vx=t[0]-E[0],vy=t[1]-E[1],q=Math.hypot(vx,vy)||1;u=[vx/q,vy/q];}
     const n=[-u[1],u[0]],G=[t[0]-u[0]*B.stick,t[1]-u[1]*B.stick],W=[G[0]-u[0]*(19+2.2*l)+n[0]*3.5*o,G[1]-u[1]*(19+2.2*l)+n[1]*3.5*o];
@@ -2001,14 +2004,15 @@ function topFrame(ts){
   if(!TP.arm.L)return false;
   const now=ts/1000,tp={},lf={};let busy=false;
   ['L','R'].forEach(h=>{const H=TOPV.H[h];let p,l;
-    if(now<H.t1){ /* down-stroke: the hand is normally already above the pad, so this is a drop, not a push */
-      const r=(now-H.t0)/Math.max(.02,H.t1-H.t0),m=tEase(r*1.6);p=[H.from[0]+(H.to[0]-H.from[0])*m,H.from[1]+(H.to[1]-H.from[1])*m];l=Math.max(H.l0,.3)*(1-r*r);busy=true;}
+    if(!H.fired&&now<H.t1){ /* down-stroke: the hand is normally already above the pad, so this is a drop, not a push */
+      const r=Math.max(0,(now-H.t0)/Math.max(.02,H.t1-H.t0)),m=tEase(r*1.6);p=[H.from[0]+(H.to[0]-H.from[0])*m,H.from[1]+(H.to[1]-H.from[1])*m];l=H.l0*(1-r*r);busy=true;}
     else{if(!H.fired){H.fired=true;if(H.k)TOPV.amp[H.k]=Math.max(TOPV.amp[H.k]||0,H.a||1);}
-      const since=now-H.t1,reb=.42*tEase(since/.09);
-      if(H.nx&&H.nt>H.t1+.02){ /* rebound, then travel to the next note and wait there with the stick up */
-        const gap=H.nt-H.t1,a=Math.min(.06,gap*.2),u=tEase((since-a)/Math.max(.04,Math.min(.55,gap-.07-a)));p=[H.to[0]+(H.nx[0]-H.to[0])*u,H.to[1]+(H.nx[1]-H.to[1])*u];
-        const top=Math.min(H.nl,gap*4.5),far=Math.min(1,Math.hypot(H.nx[0]-H.to[0],H.nx[1]-H.to[1])/70);l=Math.min(reb,top)*(1-u)+top*u+far*.35*Math.sin(Math.PI*u);busy=true;}
-      else{const w=topAim('sd',h),u=tEase((since-.35)/.6);p=[H.to[0]+(w[0]-H.to[0])*u,H.to[1]+(w[1]-H.to[1])*u];l=reb*(1-u)+.3*u;if(u<1)busy=true;}}
+      const since=now-H.t1,bl=H.bl||0;
+      if(H.nx&&H.nt>H.t1+.02){ /* rise once to the ready height (while moving over if the next note is on another pad) and wait there */
+        const gap=H.nt-H.t1,same=Math.hypot(H.nx[0]-H.to[0],H.nx[1]-H.to[1])<8,room=Math.max(.05,gap-.08),u=tEase(since/Math.min(same?.24:.5,room)),v=tEase(since/Math.min(.24,room)),top=Math.min(H.nl,Math.max(.25,gap*4.5));
+        p=[H.to[0]+(H.nx[0]-H.to[0])*u,H.to[1]+(H.nx[1]-H.to[1])*u];l=bl+(top-bl)*v;busy=true;}
+      else if(E.playing){p=H.to.slice();l=bl+(Math.max(bl,.5)-bl)*tEase(since/.24);if(since<.24)busy=true;}
+      else{const w=topAim('sd',h),u=tEase((since-.15)/.6);p=[H.to[0]+(w[0]-H.to[0])*u,H.to[1]+(w[1]-H.to[1])*u];l=bl+(.3-bl)*tEase(since/.4);if(u<1)busy=true;}}
     H.cur=p;H.lift=l;tp[h]=p;lf[h]=l;});
   topBody(tp,lf);
   Object.keys(TP.pad).forEach(k=>{const P_=TP.pad[k],a=TOPV.amp[k]||0;if(a>0.01){busy=true;
@@ -2036,17 +2040,21 @@ function topStep(idx){const it=[];LANES.forEach(l=>{const v=P.grid[l.k][idx];if(
 function topStk(idx){const c=P.stk&&P.stk[idx];return c==='L'&&hatOnlyAt(P,idx)&&!hatInRun(P,idx)?'R':c;}
 /* look ahead so each hand can already move to its next note, the way a drummer reads */
 function topPlan(idx,hit,r0){
-  const now=performance.now()/1000,n=spb(P),r=rangeInfo(),tot=r.n*n,base=r.s*n,dt=60/P.bpm/P.sub,far=Math.min(tot-(idx<base?0:1),Math.ceil(1.6/dt)),got={};let last=r0.last;TOPV.b2n=-9;
-  for(let j=1;j<=far;j++){const i2=base+((idx-base+j+tot)%tot),it=topStep(i2),q=topPick(it,topStk(i2),last);last=q.last;
-    if(TOPV.b2n<0&&it.some(x=>x.k==='b2'))TOPV.b2n=hit+j*dt;
-    ['L','R'].forEach(h=>{const x=q.pick[h];if(!x||got[h])return;got[h]=1;const H=TOPV.H[h];if(H.nx&&Math.abs(H.nt-(hit+j*dt))<.06)return;
-      if(!H.nx&&H.fired&&now-H.t1>.02&&!r0.pick[h]){H.to=H.cur.slice();H.t1=now;}
-      H.nx=topAim(TPALIAS[x.k]||x.k,h);H.nt=hit+j*dt;H.nl=x.v===3?.35:x.v===2?1.1:.85;});}
+  const now=performance.now()/1000,n=spb(P),r=rangeInfo(),tot=r.n*n,base=r.s*n,bd=60/P.bpm,sub=P.sub,sw=P.swing/100,ok=swingable(P);
+  const tm=j=>(Math.floor(j/sub)+warp((j%sub)/sub,sw,ok))*bd,i0=idx-base,t0=i0<0?-bd/sub:tm(i0),far=Math.min(tot-(i0<0?0:1),Math.ceil(6/bd*sub)),got={};let last=r0.last;TOPV.b2n=-9;
+  for(let j=1;j<=far&&!(got.L&&got.R&&j>sub);j++){const i2=base+((i0+j+tot)%tot),it=topStep(i2),q=topPick(it,topStk(i2),last),at=hit+tm(i0+j)-t0;last=q.last;
+    if(TOPV.b2n<0&&it.some(x=>x.k==='b2'))TOPV.b2n=at;
+    ['L','R'].forEach(h=>{const x=q.pick[h];if(!x||got[h])return;got[h]=1;const H=TOPV.H[h],T=topAim(TPALIAS[x.k]||x.k,h),lv=x.v===3?.35:x.v===2?1.1:.85;
+      if(H.nx&&Math.hypot(H.nx[0]-T[0],H.nx[1]-T[1])<1){H.nt=at;return;} /* already on its way: only keep the time right */
+      if(!r0.pick[h]&&H.fired)topHold(H,now);
+      H.nx=T;H.nt=at;H.nl=lv;});}
 }
+/* continue from exactly where the hand is now, without a new rebound: one note = one stroke */
+function topHold(H,now){H.to=H.cur.slice();H.t1=now;H.bl=H.lift;}
 /* during the count-in the hands already go to the first note */
 function topStart(){
   if(!TP.arm.L||!$('sMain').classList.contains('top'))return;
-  const dt=60/P.bpm/P.sub;TOPV.last='L';['L','R'].forEach(h=>{TOPV.H[h].nx=null;});
+  const dt=60/P.bpm/P.sub;TOPV.last='L';['L','R'].forEach(h=>{const H=TOPV.H[h];if(H.fired)topHold(H,performance.now()/1000);H.nx=null;});
   topPlan(rangeInfo().s*spb(P)-1,performance.now()/1000+.08+E.countTotal*60/P.bpm-dt,{pick:{},last:'L'});topRun();
 }
 function topHit(items,stkc,idx){
@@ -2054,7 +2062,7 @@ function topHit(items,stkc,idx){
   const now=performance.now()/1000,hit=now+.07,r0=topPick(items,idx!=null?topStk(idx):stkc,TOPV.last);TOPV.last=r0.last;
   const vol=v=>v===3?.45:v===2?1.25:.95;
   ['L','R'].forEach(h=>{const x=r0.pick[h];if(!x)return;const H=TOPV.H[h],pk=TPALIAS[x.k]||x.k;
-    H.from=H.cur.slice();H.l0=H.lift;H.to=topAim(pk,h);H.t0=now;H.t1=hit;H.fired=false;H.k=pk;H.a=vol(x.v);H.nx=null;});
+    H.from=H.cur.slice();H.l0=H.lift;H.to=topAim(pk,h);H.t0=now;H.t1=hit;H.bl=0;H.fired=false;H.k=pk;H.a=vol(x.v);H.nx=null;});
   if(idx!=null&&E.playing)topPlan(idx,hit,r0);
   items.forEach(({k,v})=>{const a=vol(v),up=(q,m)=>{TOPV.amp[q]=Math.max(TOPV.amp[q]||0,a*(m||1));};
     if(k==='bd'){TOPV.foot.R=1;up('bd');up('bp');}
