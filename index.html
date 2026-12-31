@@ -298,10 +298,9 @@ header.top{position:relative}
 #sTop{display:none;flex:0 0 auto;border-radius:16px;overflow:hidden;border:2px solid color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 0 22px rgba(255,61,154,.25);background:#120a1f}
 #sTop.off{display:none!important}
 #sTop{position:relative}#sTop .cv3{width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}#sTop .cv3.drag{cursor:grabbing}
-#sTop .v3{position:absolute;left:0;right:0;bottom:8px;display:flex;gap:6px;justify-content:center;pointer-events:none}
-#sTop .v3 button{pointer-events:auto;border:1px solid rgba(255,255,255,.28);background:rgba(20,10,34,.62);color:#fff;font:600 12.5px/1 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;padding:8px 12px;border-radius:999px;cursor:pointer}
-#sTop .v3 button:hover,#sTop .v3 button:focus-visible{background:#ff3d9a;border-color:#ff9acb;outline:none}
-#sTop .tip3{position:absolute;top:8px;left:50%;transform:translateX(-50%);padding:5px 12px;border-radius:999px;background:rgba(20,10,34,.62);color:#ffe3f0;font:500 12px/1.2 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;pointer-events:none;white-space:nowrap;transition:opacity .5s}#sTop.used .tip3{opacity:0}
+#sTop .tip3{position:absolute;left:50%;bottom:14%;margin-left:-17px;font-size:32px;line-height:1;pointer-events:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.55));transition:opacity .5s;animation:tip3 1.7s ease-in-out infinite}#sTop.used .tip3{opacity:0;animation:none}
+@keyframes tip3{0%,100%{transform:translateX(-46px)}50%{transform:translateX(46px)}}
+@media (prefers-reduced-motion:reduce){#sTop .tip3{animation:none}}
 @media (orientation:portrait) and (pointer:fine),(orientation:portrait) and (min-width:901px){#sWrap #sMain.top:has(#sTop.off) #sCv{flex:1 1 0}}
 @media (max-width:560px){#sModeBtn .lb{display:none}}
 #sTop svg{width:100%;height:100%;display:block}
@@ -2100,8 +2099,8 @@ const K3={
   hh:{p:[-55,82,-4],r:17.8},cr:{p:[-49,108,-37],r:21.5,tilt:[14,-10]},sp:{p:[-25,105,-52],r:12.5,tilt:[16,-3]},c2:{p:[53,109,-42],r:22.5,tilt:[14,10]},rd:{p:[70,87,-5],r:26,tilt:[9,12]},ch:{p:[80,99,33],r:20,tilt:[3,14]},
   kick:{x:11,y:30,r:28,z0:-74,z1:-28}};
 const P3={hp:{h:[-33.5,3,17.5],yaw:45},b2:{h:[-24.5,3,8.5],yaw:45},bd:{h:[11,3,3],yaw:0}};
-const D3={ready:false,tried:false,qR:[],qL:[],qH:[],lastR:-9,lastL:-9,gapR:9,gapL:9,hat:null,gap:0,aR:12,aL:6,cam:{az:-66,el:24,zoom:1.08},vaz:0,vel:0,ptr:new Map()};
-const D3VIEWS=[['ข้าง',-66,24,1.08],['บน',0,88,1],['หน้า',-150,24,1.12],['เท้า',-99,14,2.15]];
+const D3={ready:false,tried:false,qR:[],qL:[],qH:[],lastR:-9,lastL:-9,gapR:9,gapL:9,hat:null,gap:0,aR:12,aL:6,cam:{az:-66,el:24,zoom:1.08,ox:0,oy:0},vaz:0,vel:0,ptr:new Map()};
+const D3HOME={az:-66,el:24,zoom:1.08,ox:0,oy:0};
 function d3Load(){
   if(D3.tried)return;D3.tried=true;
   const urls=['./three.min.js','https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.min.js','https://unpkg.com/three@0.159.0/build/three.min.js'];
@@ -2345,30 +2344,35 @@ function d3Init(){
   /* ---------- camera ---------- */
   const tgt=V(8,56,-2);D3.tgt=tgt;
   D3.draw=()=>{const c=D3.cam,w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const pr=Math.min(window.devicePixelRatio||1,D3.maxPR||2);if(D3.w!==w||D3.h!==h||D3.pr!==pr){D3.w=w;D3.h=h;D3.pr=pr;R.setPixelRatio(pr);R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
-    const ft=(D3.cf=(D3.cf||0)+((c.foot?1:0)-(D3.cf||0))*(D3.go?.16:1)),fit=112/Math.sin(Math.atan(Math.tan(cam.fov*D/2)*Math.min(1,cam.aspect))),r=fit/c.zoom,az=c.az*D,el=c.el*D,ty=tgt.y-34*ft,tx=tgt.x-17*ft;
-    cam.position.set(tx+r*Math.sin(az)*Math.cos(el),ty+r*Math.sin(el),tgt.z+r*Math.cos(az)*Math.cos(el));if(cam.position.y<6)cam.position.y=6;cam.lookAt(tx,ty,tgt.z);R.render(scene,cam);};
-  /* drag to turn, wheel or pinch to zoom, double tap to go back */
-  const turned=matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:900px)'),pt=D3.ptr,ui=()=>{D3.used=true;box.classList.add('used');},kick=()=>{topRun();};
-  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.clientX,e.clientY]);D3.vaz=D3.vel=0;cv.classList.add('drag');D3.pin=0;});
-  cv.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;let dx=e.clientX-p[0],dy=e.clientY-p[1];if(turned.matches){const t=dx;dx=dy;dy=-t;}/* the play page is turned 90 degrees on an upright phone */p[0]=e.clientX;p[1]=e.clientY;const c=D3.cam;
-    if(pt.size>=2){const a=[...pt.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(D3.pin)c.zoom=lim(c.zoom*d/D3.pin,.7,3.2);D3.pin=d;}
-    else{const k=.42;c.az-=dx*k;c.el=lim(c.el+dy*k*.8,2,89);D3.vaz=-dx*k;D3.vel=dy*k*.8;}ui();D3.go=null;kick();});
-  const up=e=>{pt.delete(e.pointerId);D3.pin=0;if(!pt.size){cv.classList.remove('drag');d3Save();kick();}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
-  cv.addEventListener('wheel',e=>{e.preventDefault();D3.cam.zoom=lim(D3.cam.zoom*Math.exp(-e.deltaY*.0012),.7,3.2);ui();d3Save();kick();},{passive:false});
-  cv.addEventListener('dblclick',()=>d3View(0));
-  D3.step=()=>{let b=false;const c=D3.cam;if(D3.go){const g=D3.go,k=.16;let da=((g[1]-c.az+540)%360+360)%360-180;c.az+=da*k;c.el+=(g[2]-c.el)*k;c.zoom+=(g[3]-c.zoom)*k;b=true;if(Math.abs(da)<.3&&Math.abs(g[2]-c.el)<.3&&Math.abs(g[3]-c.zoom)<.01){c.az=g[1];c.el=g[2];c.zoom=g[3];D3.go=null;d3Save();}}
+    const fit=112/Math.sin(Math.atan(Math.tan(cam.fov*D/2)*Math.min(1,cam.aspect))),r=fit/c.zoom,az=c.az*D,el=c.el*D,ca=Math.cos(az),sa=Math.sin(az),tx=tgt.x+c.ox*ca,ty=tgt.y+c.oy,tz=tgt.z-c.ox*sa;
+    cam.position.set(tx+r*sa*Math.cos(el),ty+r*Math.sin(el),tz+r*ca*Math.cos(el));if(cam.position.y<6)cam.position.y=6;cam.lookAt(tx,ty,tz);D3.upp=2*r*Math.tan(cam.fov*D/2)/h;R.render(scene,cam);};
+  /* one finger (or the mouse) turns, two fingers pinch to zoom and slide to move, wheel zooms, double tap goes back */
+  const turned=matchMedia('(orientation:portrait) and (pointer:coarse) and (max-width:900px)'),pt=D3.ptr,ui=()=>{if(!D3.used){D3.used=true;box.classList.add('used');}},kick=()=>{topRun();};
+  /* the play page is turned 90 degrees on an upright phone, so screen movement is turned back */
+  const dl=(x,y)=>turned.matches?[y,-x]:[x,y],mid=()=>{const v=[...pt.values()];return [(v[0][0]+v[1][0])/2,(v[0][1]+v[1][1])/2,Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])];};
+  const pan=(dx,dy)=>{const c=D3.cam,u=D3.upp||.5;c.ox=lim(c.ox-dx*u,-75,75);c.oy=lim(c.oy+dy*u,-50,55);};
+  cv.addEventListener('contextmenu',e=>e.preventDefault());
+  cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId);}catch(_){}pt.set(e.pointerId,[e.clientX,e.clientY,e.button===2]);D3.vaz=D3.vel=0;D3.go=null;cv.classList.add('drag');D3.pin=pt.size===2?mid():null;D3.moved=pt.size>1?99:0;});
+  cv.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p)return;const [dx,dy]=dl(e.clientX-p[0],e.clientY-p[1]);p[0]=e.clientX;p[1]=e.clientY;const c=D3.cam;D3.moved+=Math.abs(dx)+Math.abs(dy);if(D3.moved<5&&pt.size<2)return;
+    if(pt.size>=2){const m=mid(),q=D3.pin;if(q&&q[2]>8){c.zoom=lim(c.zoom*m[2]/q[2],.7,3.6);pan(...dl(m[0]-q[0],m[1]-q[1]));}D3.pin=m;D3.vaz=D3.vel=0;}
+    else if(p[2])pan(dx,dy);
+    else{const k=.42;c.az-=dx*k;c.el=lim(c.el+dy*k*.8,2,89);D3.vaz=-dx*k;D3.vel=dy*k*.8;}ui();kick();});
+  const up=e=>{if(!pt.delete(e.pointerId))return;D3.pin=null;if(pt.size)return;cv.classList.remove('drag');const n=performance.now();
+    if(D3.moved<8&&e.type==='pointerup'){if(n-(D3.tap||-999)<340){D3.tap=-999;D3.go=D3HOME;}else D3.tap=n;D3.vaz=D3.vel=0;}else d3Save();kick();};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();D3.go=null;D3.cam.zoom=lim(D3.cam.zoom*Math.exp(-e.deltaY*.0012),.7,3.6);ui();d3Save();kick();},{passive:false});
+  D3.step=()=>{let b=false;const c=D3.cam;if(D3.go){const g=D3.go,k=.16,da=((g.az-c.az+540)%360+360)%360-180;c.az+=da*k;let far=Math.abs(da);['el','zoom','ox','oy'].forEach(q=>{const d=g[q]-c[q];c[q]+=d*k;far=Math.max(far,Math.abs(d)*(q==='zoom'?20:1));});b=true;if(far<.25){Object.assign(c,g);D3.go=null;d3Save();}}
     else if(!pt.size&&(Math.abs(D3.vaz)>.05||Math.abs(D3.vel)>.05)){c.az+=D3.vaz;c.el=lim(c.el+D3.vel,2,89);D3.vaz*=.9;D3.vel*=.86;b=true;}return b;};
-  try{const s=JSON.parse(localStorage.getItem('dcs.cam3')||'null');if(s&&isFinite(s.az)&&isFinite(s.el)&&isFinite(s.zoom))Object.assign(D3.cam,s);}catch(_){}
+  try{const s=JSON.parse(localStorage.getItem('dcs.cam3d')||'null');if(s&&['az','el','zoom','ox','oy'].every(k=>isFinite(s[k])&&s[k]!==null))Object.assign(D3.cam,s);}catch(_){}
   /* ---------- hand over from the flat drawing ---------- */
-  box.innerHTML='';box.appendChild(cv);const bar=document.createElement('div');bar.className='v3';bar.innerHTML=D3VIEWS.map((v,i)=>`<button type="button" data-i="${i}">${v[0]}</button>`).join('');bar.addEventListener('click',e=>{const b=e.target.closest('button');if(b)d3View(+b.dataset.i);});box.appendChild(bar);
-  const tip=document.createElement('div');tip.className='tip3';tip.textContent='ลากเพื่อหมุนดูรอบตัว';box.appendChild(tip);
+  box.innerHTML='';box.appendChild(cv);const tip=document.createElement('div');tip.className='tip3';tip.setAttribute('aria-hidden','true');tip.textContent='👆';box.appendChild(tip);setTimeout(()=>box.classList.add('used'),5200);
+  cv.setAttribute('role','img');cv.setAttribute('aria-label','มือกลอง 3 มิติ ตีตามโน้ต ลากเพื่อหมุนดูรอบตัว');
   box.classList.add('is3');D3.R=R;D3.scene=scene;D3.camera=cam;D3.T=T;D3.ready=true;
   ['L','R'].forEach(h=>{const p=topAim('sd',h);TOPV.H[h]={cur:p.slice(),from:p.slice(),to:p.slice(),nx:null,nt:0,nl:.4,t0:0,t1:-9,fired:true,k:null,lift:.3,l0:.3,bl:.3};});
   new ResizeObserver(()=>topRun()).observe(box);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();});cv.addEventListener('webglcontextrestored',()=>topRun());
   topFrame(performance.now());topRun();
 }
-function d3Save(){try{localStorage.setItem('dcs.cam3',JSON.stringify({az:+D3.cam.az.toFixed(1),el:+D3.cam.el.toFixed(1),zoom:+D3.cam.zoom.toFixed(2),foot:!!D3.cam.foot}));}catch(_){}}
-function d3View(i){const v=D3VIEWS[i];D3.cam.foot=i===3;D3.go=v.slice();D3.vaz=D3.vel=0;$('sTop').classList.add('used');topRun();}
+function d3Save(){try{const o={};['az','el','zoom','ox','oy'].forEach(k=>o[k]=+D3.cam[k].toFixed(2));localStorage.setItem('dcs.cam3d',JSON.stringify(o));}catch(_){}}
 /* stick target on each pad, in cm; the 4th number makes the tip follow the upper hi-hat cymbal */
 function d3Aim(pk,h){
   const c=K3[pk],s=h==='L'?-1:1,D=Math.PI/180,[x,y,z]=c.p;
