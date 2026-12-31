@@ -1,4 +1,5 @@
-<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0618"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rockstar"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
+<!doctype html><html lang="th"><head>
+<script>addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__inst=e;window.dispatchEvent(new Event('instready'))});</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0d0618"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Rockstar"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"></head><body>
 <title>Rockstar Studio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600&family=Mali:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap">
@@ -283,17 +284,21 @@ header.top{justify-content:center}
 .sheet{background:#fff;border-radius:12px;padding:6px 4px;margin-top:8px}.sheet svg{display:block;width:100%;height:auto}
 
 header.top{position:relative}
-.instBtn{position:absolute;top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));z-index:30;display:none;align-items:center;gap:8px;padding:6px 14px 6px 6px;border:0;border-radius:999px;cursor:pointer;font:600 13px/1 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff4fa8,#c2145f);box-shadow:0 0 0 1.5px rgba(255,255,255,.55) inset,0 6px 18px rgba(255,60,160,.45),0 0 22px rgba(255,79,168,.35);animation:instGlow 2.4s ease-in-out infinite;margin:0}
-.instBtn.on{display:inline-flex}
-.instBtn img{width:30px;height:30px;border-radius:50%;display:block;box-shadow:0 0 0 2px #fff}
-.instBtn:active{transform:scale(.96)}
+.instBtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;margin:14px auto 2px;padding:10px 26px 10px 18px;border:0;border-radius:999px;cursor:pointer;font:700 18px/1.1 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#ff4fa8,#c2145f);animation:instGlow 2.6s ease-in-out infinite}
+.instBtn svg{width:28px;height:28px;flex:none}
+.instBtn[hidden]{display:none}
+.instBtn:active{transform:scale(.97)}
+.instBtn:focus-visible,.instHelp button:focus-visible,.instHelp a:focus-visible{outline:3px solid #ffe56b;outline-offset:3px}
 @keyframes instGlow{0%,100%{box-shadow:0 0 0 1.5px rgba(255,255,255,.55) inset,0 6px 18px rgba(255,60,160,.45),0 0 14px rgba(255,79,168,.25)}50%{box-shadow:0 0 0 1.5px rgba(255,255,255,.55) inset,0 6px 22px rgba(255,60,160,.6),0 0 30px rgba(255,79,168,.6)}}
-.instHelp{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,2,12,.7);padding:20px}
+.instHelp{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,2,12,.76);padding:18px}
 .instHelp.on{display:flex}
-.instHelp div{max-width:340px;background:#1b0f2e;color:#fff;border:2px solid #ff4fa8;border-radius:18px;padding:18px 20px;font:500 15px/1.6 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}
-.instHelp b{color:#ffd6ea}
-.instHelp button{margin:12px 0 0;padding:8px 22px;border:0;border-radius:999px;background:#ff4fa8;color:#fff;font:inherit;cursor:pointer}
-@media (max-width:520px){.instBtn{font-size:12px;padding-right:11px}}
+.instHelp>div{width:min(420px,100%);max-height:100%;overflow:auto;background:#1b0f2e;color:#fff;border:2px solid #ff4fa8;border-radius:20px;padding:20px;font:500 16px/1.6 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+.instHelp h3{margin:0 0 8px;font:700 20px/1.3 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;text-align:center}
+.instHelp ol{margin:6px 0 4px;padding-left:1.5em}.instHelp li{margin:7px 0}.instHelp b{color:#ffb3d9}.instHelp p{margin:6px 0;color:#d9cfe6}
+.instHelp .ib{display:block;width:100%;box-sizing:border-box;margin:10px 0 0;padding:13px 16px;border:0;border-radius:14px;background:#ff3d9a;color:#fff;font:700 17px/1.25 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.instHelp .ib small{display:block;font:400 13.5px/1.35 "Kanit","IBM Plex Sans Thai",system-ui,sans-serif;opacity:.92;margin-top:2px}
+.instHelp .ib.two{background:#33205a}.instHelp .ib.no{background:transparent;color:#cfc3e2;font-weight:500;padding:9px}
+@media (prefers-reduced-motion:reduce){.instBtn{animation:none}}
 
 #sTop{display:none;flex:0 0 auto;border-radius:16px;overflow:hidden;border:2px solid color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 0 22px rgba(255,61,154,.25);background:#120a1f}
 #sTop.off{display:none!important}
@@ -312,7 +317,6 @@ header.top{position:relative}
 
 <div class="wrap">
   <header class="top">
-  <button class="instBtn" id="instBtn" type="button" aria-label="ติดตั้งแอป"><img src="icon-192.png" alt=""><span>ติดตั้งแอป</span></button>
 <div class="hero">
 <svg viewBox="0 0 640 290" role="img" aria-label="มองขึ้นไปบนเวทีคอนเสิร์ต มีชุดกลองสีชมพูบานเย็นตั้งอยู่บนแท่น เด็กๆ ถือไม้กลองยืนเรียงกัน และมีผู้ชมเต็มด้านล่าง" class="herosvg">
  <defs>
@@ -375,6 +379,7 @@ header.top{position:relative}
 </svg>
 <h1 class="herot">ROCKSTAR STUDIO</h1>
 <div class="heroS">Drum Set Lessons · บทเรียนกลองชุด</div>
+<button class="instBtn" id="instBtn" type="button"><svg viewBox="0 0 28 28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4v13M8.5 12 14 17.5 19.5 12M5 23.5h18"/></svg><span>โหลดลงเครื่อง</span></button>
 </div>
   </header>
   <div class="bandline"></div>
@@ -2823,25 +2828,54 @@ function doImport(text){
 
 </script>
 
-<div class="instHelp" id="instHelp"><div id="instHelpTx"></div></div>
+<div class="instHelp" id="instHelp" role="dialog" aria-modal="true" aria-labelledby="instT"><div id="instHelpTx"></div></div>
 <script>
+/* "โหลดลงเครื่อง": install as an app where the browser allows it, otherwise show the exact steps for this device; on a computer also a single file */
 (function(){
-  var btn=document.getElementById('instBtn'),help=document.getElementById('instHelp'),tx=document.getElementById('instHelpTx'),dp=null;
-  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
-  var ua=navigator.userAgent||'',ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  function say(h){tx.innerHTML=h+'<br><button type="button">ตกลง</button>';help.classList.add('on');tx.querySelector('button').onclick=function(){help.classList.remove('on')}}
-  help.onclick=function(e){if(e.target===help)help.classList.remove('on')};
-  if(!standalone&&btn){
-    if(ios){btn.classList.add('on')}
-    window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;btn.classList.add('on')});
-    window.addEventListener('appinstalled',function(){btn.classList.remove('on');dp=null});
-    btn.onclick=function(){
-      if(dp){dp.prompt();dp.userChoice.then(function(){dp=null;btn.classList.remove('on')}).catch(function(){})}
-      else if(ios){say('บน iPhone / iPad<br>1) กดปุ่ม <b>แชร์</b> (ไอคอนสี่เหลี่ยมมีลูกศรขึ้น) ที่แถบเบราว์เซอร์<br>2) เลือก <b>เพิ่มไปยังหน้าจอโฮม</b><br>3) กด <b>เพิ่ม</b>')}
-      else{say('เปิดเมนูของเบราว์เซอร์ (⋮) แล้วเลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b>')}
-    };
+  var btn=document.getElementById('instBtn'),help=document.getElementById('instHelp'),tx=document.getElementById('instHelpTx');
+  var SITE='https://rockstaracademyofmusic.github.io/drumbykruaong/';
+  var ua=navigator.userAgent||'',web=/^https?:$/.test(location.protocol),standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),android=/android/i.test(ua),phone=ios||android;
+  var line=/\bLine\//i.test(ua),inapp=line||/FBAN|FBAV|FB_IAB|Instagram|musical_ly|BytedanceWebview|TikTok/i.test(ua);
+  function close(){help.classList.remove('on');btn.focus();}
+  function show(title,body,acts){
+    tx.innerHTML='<h3 id="instT">'+title+'</h3>'+body;
+    (acts||[]).concat([{t:'ปิด',no:1,f:close}]).forEach(function(a){var b=document.createElement(a.href?'a':'button');b.className='ib'+(a.no?' no':a.two?' two':'');if(a.href){b.href=a.href;b.target=a.self?'_self':'_blank';b.rel='noopener';}else{b.type='button';b.onclick=function(){a.f(b);};}
+      b.textContent=a.t;if(a.s){var m=document.createElement('small');m.textContent=a.s;b.appendChild(m);}tx.appendChild(b);});
+    help.classList.add('on');var f=tx.querySelector('.ib');if(f)f.focus();
   }
-  if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+  function done(){btn.hidden=true;show('ติดตั้งแล้ว 🎉','<p style="text-align:center">เปิดจากไอคอน <b>Rockstar</b> บนหน้าจอของเครื่องได้เลย</p>');}
+  function install(){var e=window.__inst;if(!e)return steps();window.__inst=null;e.prompt();e.userChoice.then(function(r){if(r&&r.outcome==='accepted'){help.classList.remove('on');btn.hidden=true;}}).catch(function(){});}
+  function copy(b){var u=location.href.split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='คัดลอกลิงก์แล้ว ✓';}).catch(function(){prompt('คัดลอกลิงก์นี้',u);});}
+  function steps(){
+    if(!web)return show('โหลดลงเครื่อง','<p>ตอนนี้เปิดจากไฟล์อยู่ การติดตั้งต้องเปิดจากเว็บก่อน แล้วกดปุ่มนี้อีกครั้ง</p>',[{t:'เปิดเว็บ Rockstar Studio',href:SITE}]);
+    if(inapp)return show('เปิดในเบราว์เซอร์ก่อนนะ',line?'<p>LINE ติดตั้งแอปให้ไม่ได้ กดปุ่มนี้เพื่อเปิดในเบราว์เซอร์ แล้วกด <b>โหลดลงเครื่อง</b> อีกครั้ง</p>':'<ol><li>กดปุ่ม <b>⋯</b> หรือ <b>⋮</b> ที่มุมจอ</li><li>เลือก <b>เปิดในเบราว์เซอร์</b></li><li>กด <b>โหลดลงเครื่อง</b> อีกครั้ง</li></ol>',
+      line?[{t:'เปิดในเบราว์เซอร์',href:location.pathname+'?openExternalBrowser=1',self:1}]:[{t:'คัดลอกลิงก์',two:1,f:copy}]);
+    if(ios)return show('ติดตั้งบน iPhone / iPad','<ol><li>กดปุ่ม <b>แชร์</b> <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffb3d9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px" aria-hidden="true"><path d="M12 3v12M8 6.5 12 3l4 3.5M7 10H5v11h14V10h-2"/></svg> ของเบราว์เซอร์</li><li>เลื่อนลงแล้วเลือก <b>เพิ่มไปยังหน้าจอโฮม</b></li><li>กด <b>เพิ่ม</b> ที่มุมขวาบน</li></ol>');
+    if(android)return show('ติดตั้งบน Android','<ol><li>กดเมนู <b>⋮</b> ของเบราว์เซอร์</li><li>เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></li><li>กด <b>ติดตั้ง</b></li></ol><p>ถ้าไม่มีเมนูนี้ ให้เปิดเว็บด้วย Chrome หรืออาจติดตั้งไว้แล้ว ลองหาไอคอน Rockstar ในเครื่อง</p>');
+    show('ติดตั้งบนคอมพิวเตอร์','<ol><li>ใช้ <b>Chrome</b> หรือ <b>Edge</b></li><li>กดไอคอน <b>ติดตั้ง</b> ที่ท้ายช่องที่อยู่เว็บ หรือเมนู <b>⋮</b> แล้วเลือก <b>ติดตั้ง Rockstar Studio</b></li></ol><p>บน Mac ใช้ Safari ได้ เลือกเมนู ไฟล์ แล้วกด เพิ่มไปยัง Dock</p>',[{t:'💾 ดาวน์โหลดเป็นไฟล์แทน',two:1,f:save}]);
+  }
+  /* one self-contained file: the page, the 3D library and the icon together, works without internet */
+  function save(b){
+    var t=b.innerHTML;b.disabled=true;b.textContent='กำลังเตรียมไฟล์…';
+    var get=function(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r;});};
+    Promise.all([get('./index.html').then(function(r){return r.text();}),get('./three.min.js').then(function(r){return r.text();}),get('./icon-192.png').then(function(r){return r.blob();}).then(function(bl){return new Promise(function(ok){var f=new FileReader();f.onload=function(){ok(f.result);};f.readAsDataURL(bl);});})]).then(function(a){
+      var h=a[0].replace(/<link[^>]+rel="manifest"[^>]*>/g,'').replace(/(href|src)="(?:\.\/)?(?:icon-192\.png|icon-512\.png|icon\.svg|apple-touch-icon\.png)"/g,function(m,k){return k+'="'+a[2]+'"';});
+      var at=h.lastIndexOf('</body>');h=h.slice(0,at)+'<script>'+a[1].replace(/<\/script/gi,'<\\/script')+'<\/script>'+h.slice(at);
+      var l=document.createElement('a');l.href=URL.createObjectURL(new Blob([h],{type:'text/html'}));l.download='Rockstar-Studio.html';document.body.appendChild(l);l.click();l.remove();setTimeout(function(){URL.revokeObjectURL(l.href);},30000);
+      show('ดาวน์โหลดแล้ว ✓','<p>ไฟล์ <b>Rockstar-Studio.html</b> อยู่ในโฟลเดอร์ <b>Downloads</b> ดับเบิลคลิกเพื่อเปิด ใช้ได้แม้ไม่มีเน็ต</p><p>ไฟล์นี้จะไม่อัปเดตเอง ถ้ามีเวอร์ชันใหม่ให้โหลดอีกครั้ง</p>');
+    }).catch(function(){b.disabled=false;b.innerHTML=t;show('โหลดไม่สำเร็จ','<p>ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง</p>',[{t:'ลองอีกครั้ง',f:save}]);});
+  }
+  help.onclick=function(e){if(e.target===help)close();};
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&help.classList.contains('on'))close();});
+  addEventListener('appinstalled',function(){window.__inst=null;done();});
+  if(standalone)btn.hidden=true;
+  btn.onclick=function(){
+    if(!window.__inst)return steps();
+    if(phone)return install();
+    show('โหลดลงเครื่อง','',[{t:'📲 ติดตั้งเป็นแอป',s:'มีไอคอนบนเครื่อง และอัปเดตให้เอง (แนะนำ)',f:install},{t:'💾 ดาวน์โหลดเป็นไฟล์',s:'เก็บไว้ในคอม หรือใส่แฟลชไดรฟ์',two:1,f:save}]);
+  };
+  if('serviceWorker' in navigator&&web){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 })();
 </script>
 </body></html>
