@@ -692,7 +692,7 @@ function fromData(d){
   for(let i=0;i<p.bars*n;i++)if(CYMS.some(c=>p.grid[c]&&p.grid[c][i])){p.grid.hh[i]=0;p.grid.oh[i]=0;}
   const sk=Array.isArray(d.sticking)?d.sticking:[];p.stk=[];
   for(let b=0;b<p.bars;b++){const str=String(sk[b]||'');for(let i=0;i<n;i++){const c=str[i];p.stk.push(c==='R'||c==='L'||c==='F'?c:'');}}
-  cleanStk(p);
+  refreshStk(p);cleanStk(p);
   const L=d.lesson||{};
   p.lesson={level:['เริ่มต้น','พื้นฐาน','กลาง','สูง','เบสิค','แอดวานซ์'].includes(L.level)?L.level:'เริ่มต้น',goal:clamp(parseInt(L.goalBpm||L.goal)||p.bpm+20,30,260),
     desc:String(L.description||L.desc||'').slice(0,1500),
@@ -1248,20 +1248,47 @@ function syncStk(){const n=spb(P),inp=$('stkInput');if(!inp)return;inp.maxLength
 $('stkInput').addEventListener('input',e=>{const n=spb(P),v=e.target.value.toUpperCase().replace(/[^RLF-]/g,'-');
   for(let i=0;i<n;i++){const c=v[i];P.stk[viewBar*n+i]=(c==='R'||c==='L'||c==='F')?c:'';}
   cleanStk(P);if(viewMode==='staff')renderStaff();else buildGridCells();saveDraft();});
-/* auto sticking: hi-hat keeps the right hand unless it is a run of consecutive 16ths; cymbals right; drums alternate starting right */
-function autoStickBar(bar){
-  const n=spb(P),info=[];
-  for(let i=0;i<n;i++){const ln=LANES.filter(l=>P.grid[l.k][bar*n+i]).map(l=>l.k);
-    const foot=k=>k==='bd'||k==='b2'||k==='hp',hands=ln.filter(k=>!foot(k));
-    info.push(!ln.length?'':!hands.length?'F':hands.every(k=>k==='hh'||k==='oh')?'hat':hands.every(k=>CYMS.includes(k)||k==='cb'||k==='hh'||k==='oh')?'cym':hands.some(k=>CYMS.includes(k)||k==='hh'||k==='oh'||k==='cb')?'mix':'drum');}
-  let last='L';
-  for(let i=0;i<n;i++){const t=info[i];let v='';
-    if(t==='F')v='F';
-    else if(t==='cym')v='R';
-    else if(t==='mix'||t==='hat'){const hm=j=>info[j]==='hat'||info[j]==='mix',run=P.sub>=4&&(hm(i-1)||hm(i+1));
-      if(run){v=last==='R'?'L':'R';last=v;}else if(t==='mix'){v='L';last='L';}else v='R';}
-    else if(t==='drum'){v=last==='R'?'L':'R';last=v;}
-    P.stk[bar*n+i]=v;}
+/* auto sticking, the teacher's rule: the right hand always leads.
+   - quarter notes that follow each other: R L R L, starting with R
+   - eighth notes: the first one of every beat is R;  sixteenth notes: the first one of every beat (and the first after an eighth) is R
+   - hi-hat, ride and crash belong to the right hand (consecutive sixteenths on the hi-hat alternate); a drum struck together with them is L
+   - triplets and sextuplets keep alternating: R L R, L R L */
+function stickInfo(p,bar){
+  const n=spb(p),info=[],foot=k=>k==='bd'||k==='b2'||k==='hp',cy=k=>CYMS.includes(k)||k==='hh'||k==='oh'||k==='cb';
+  for(let i=0;i<n;i++){const ln=LANES.filter(l=>p.grid[l.k][bar*n+i]).map(l=>l.k),hands=ln.filter(k=>!foot(k));
+    info.push(!ln.length?'':!hands.length?'F':hands.every(k=>k==='hh'||k==='oh')?'hat':hands.every(cy)?'cym':hands.some(cy)?'mix':'drum');}
+  return info;
+}
+function stickBar(p,bar){
+  const n=spb(p),sub=p.sub,info=stickInfo(p,bar),out=info.map(t=>t==='F'?'F':''),flip=h=>h==='R'?'L':'R',tri=sub%3===0,right=t=>t==='hat'||t==='cym';
+  let prev=null;/* the beat before: {last hand, how many notes} */
+  for(let b=0;b*sub<n;b++){const ix=[];for(let i=b*sub;i<(b+1)*sub;i++)if(info[i]&&info[i]!=='F')ix.push(i);
+    if(!ix.length){prev=null;continue;}
+    const drums=ix.filter(i=>info[i]==='drum').length,one=ix.length===1;let h='R';
+    if(!drums){const run=sub>=4&&ix.some((i,k)=>k&&i-ix[k-1]===1);
+      ix.forEach((i,k)=>{const t=info[i];if(run&&t!=='cym'){h=!k?'R':(!tri&&i-ix[k-1]>1&&ix[k+1]-i===1)?'R':flip(h);}else h=t==='mix'?'L':'R';out[i]=h;});}
+    else if(one){h=prev&&prev.n===1?flip(prev.h):'R';out[ix[0]]=h;}
+    else ix.forEach((i,k)=>{const t=info[i];
+      if(right(t))h='R';else if(t==='mix')h='L';
+      else if(!k)h=ix.some(j=>right(info[j]))?'L':(tri&&prev&&prev.n>1)?flip(prev.h):'R';
+      else h=(!tri&&i-ix[k-1]>1&&ix[k+1]-i===1&&!right(info[ix[k-1]]))?'R':flip(h);
+      out[i]=h;});
+    prev={h,n:ix.length};}
+  return out;
+}
+function autoStickBar(bar){const n=spb(P);stickBar(P,bar).forEach((v,i)=>{P.stk[bar*n+i]=v;});}
+/* what the button wrote before this rule existed: used only to recognise and refresh old automatic R/L, never hand-written ones */
+function stickBarOld(p,bar){
+  const info=stickInfo(p,bar);let last='L';
+  return info.map((t,i)=>{let v='';if(t==='F')v='F';else if(t==='cym')v='R';
+    else if(t==='mix'||t==='hat'){const hm=j=>info[j]==='hat'||info[j]==='mix',run=p.sub>=4&&(hm(i-1)||hm(i+1));if(run){v=flipH(last);last=v;}else if(t==='mix'){v='L';last='L';}else v='R';}
+    else if(t==='drum'){v=flipH(last);last=v;}return v;});
+}
+const flipH=h=>h==='R'?'L':'R';
+function refreshStk(p){
+  const n=spb(p),q={...p,stk:null};for(let b=0;b<p.bars;b++){const cur=p.stk.slice(b*n,(b+1)*n);if(!cur.some(Boolean))continue;
+    const t={grid:{},stk:stickBarOld(p,b),sub:p.sub};LANES.forEach(l=>{t.grid[l.k]=p.grid[l.k].slice(b*n,(b+1)*n);});const raw=t.stk.join('|');cleanStk(t);
+    const now=cur.join('|');if(now===raw||now===t.stk.join('|'))stickBar(p,b).forEach((v,i)=>{p.stk[b*n+i]=v;});}
 }
 $('stkAuto').onclick=()=>{autoStickBar(viewBar);cleanStk(P);buildGrid();saveDraft();};
 $('stkClear').onclick=()=>{const n=spb(P);for(let i=0;i<n;i++)P.stk[viewBar*n+i]='';buildGrid();saveDraft();};
@@ -2055,7 +2082,10 @@ function topPick(items,stkc,last){
   return {pick,last};
 }
 function topStep(idx){const it=[];LANES.forEach(l=>{const v=P.grid[l.k][idx];if(v)it.push({k:l.k,v});});return it;}
-function topStk(idx){const c=P.stk&&P.stk[idx];return c==='L'&&hatOnlyAt(P,idx)&&!hatInRun(P,idx)?'R':c;}
+const AUTOH={p:null,t:-9,a:[]};
+function topStk(idx){let c=P.stk&&P.stk[idx];
+  if(!c){const n=spb(P),b=Math.floor(idx/n);if(!P.stk||!P.stk.slice(b*n,(b+1)*n).some(Boolean)){const t=performance.now();if(AUTOH.p!==P||t-AUTOH.t>700){AUTOH.p=P;AUTOH.t=t;AUTOH.a=[];for(let k=0;k<P.bars;k++)AUTOH.a.push(...stickBar(P,k));}c=AUTOH.a[idx];if(c==='F')c='';}}
+  return c==='L'&&hatOnlyAt(P,idx)&&!hatInRun(P,idx)?'R':c;}
 /* look ahead so each hand can already move to its next note, the way a drummer reads */
 function topPlan(idx,hit,r0){
   ['qR','qL','qH'].forEach(k=>{D3[k]=D3[k].filter(e=>!e.pl&&e.t<hit+.001);});
