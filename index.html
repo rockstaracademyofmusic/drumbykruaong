@@ -973,7 +973,7 @@ function stopPlay(){
   // silence anything already scheduled
   if(E.ctx){E.B.master.disconnect();E.B=makeBuses(E.ctx,M);}
   setPlayUI(false);showPlayhead(null);
-  ['L','R'].forEach(h=>{const H=TOPV.H[h];if(H){H.nx=null;H.fired=true;topHold(H,performance.now()/1000);}});TOPV.b2n=-9;['qR','qL','qH'].forEach(k=>{D3[k]=[];});D3.hat=null;
+  ['L','R'].forEach(h=>{const H=TOPV.H[h];if(H){H.nx=null;H.fired=true;topHold(H,performance.now()/1000);}});TOPV.b2n=-9;['qR','qL','qH'].forEach(k=>{D3[k]=[];});D3.hat=null;D3.lastR=D3.lastL=-9;
 }
 function tick(){
   while(E.playing&&E.nextT<E.ctx.currentTime+.14)scheduleNext();
@@ -2040,7 +2040,7 @@ function d3Frame(now,tp,lf,busy,ts){
   D3.feet(now,dt);D3.pose(tp,lf);
   Object.keys(TOPV.amp).forEach(k=>{const a=TOPV.amp[k]||0;if(a>.012){busy=true;TOPV.amp[k]=a*Math.pow(.004,dt*(CYMS.includes(k)?.75:1.5));}else TOPV.amp[k]=0;});
   D3.pads(now);if(D3.step())busy=true;D3.draw();
-  if(D3.gap||D3.qR.length||D3.qL.length||D3.qH.length||now-D3.lastR<.3||now-D3.lastL<.3)busy=true;
+  if(D3.gap||D3.qR.length||D3.qL.length||D3.qH.length||(!E.playing&&['kR','kL'].some(k=>D3[k]&&Math.abs(D3[k][0]-13)>.1)))busy=true;
   /* phones: if it cannot keep up, lower the sharpness instead of the speed */
   if(E.playing&&dt<.05){D3.ft=(D3.ft||.016)*.97+dt*.03;D3.fn=(D3.fn||0)+1;if(D3.fn>90&&D3.ft>.026){D3.fn=0;const m=D3.maxPR||Math.min(2,window.devicePixelRatio||1);if(m>.8)D3.maxPR=Math.max(.75,m-.35);else if(D3.R.shadowMap.enabled){D3.R.shadowMap.enabled=false;D3.scene.traverse(o=>{if(o.material)[].concat(o.material).forEach(q=>q.needsUpdate=true);});}}}
   TOPV.lt=ts;return busy;
@@ -2316,15 +2316,18 @@ function d3Init(){
     return {p:V(...p.h).addScaledVector(b,17.5).addScaledVector(n,1.55+Math.sin(Math.max(0,hl)*D)*10.5),yaw:p.yaw*D,pit:(a-hl)*D};};
   const setLeg=(h,f,pole)=>{const G=man['g'+h],H=PV.clone().add(hip[h]);G.shoe.position.copy(f.p);G.shoe.rotation.set(f.pit,f.yaw,0,'YXZ');G.shoe.updateMatrixWorld(true);const A=V(0,11.5,11).applyMatrix4(G.shoe.matrixWorld),K=ik(H,A,TH,SH,pole);place(G.th,H,K);place(G.sh,K,A);};
   const strap=(m,a,b)=>{m.position.copy(a).add(b).multiplyScalar(.5);m.scale.set(1,a.distanceTo(b),1);m.quaternion.setFromUnitVectors(Y,b.clone().sub(a).normalize());};
-  /* one kick stroke: heel and beater come back before the note, snap down on it, then settle */
-  const stroke=(now,last,next,gap)=>{const REST=13,UP=21,DN=4;let a=REST,hl=5;const s=next-now,pre=Math.min(.2,gap*.55),since=now-last;
-    if(since<.045){a=DN;hl=6;}else if(since<.2){const u=tEase((since-.045)/.155);a=DN+(REST-DN)*u;hl=6-u;}
-    if(s<pre&&s>=0){const dn=Math.min(.055,pre*.35);if(s>dn){const u=tEase((pre-s)/(pre-dn));a=a+(UP-a)*u;hl=hl+(12-hl)*u;}else{const u=1-s/dn;a=UP+(DN-UP)*u*u;hl=12-6*u;}}
+  /* bass drum: press on the note and stay down with the felt on the head; only just before the next bass note
+     the foot lets the beater come back and strikes again */
+  const REST=13,UP=22,DN=4;
+  const stroke=(now,last,next,gap)=>{const held=last>0;let a=held?DN:REST,hl=held?3:5;const s=next-now,pre=held?Math.min(.3,gap*.55):.26;
+    if(s<pre&&s>=0){const dn=Math.min(.06,pre*.36);if(s>dn){const u=tEase((pre-s)/(pre-dn));a+=(UP-a)*u;hl+=(12-hl)*u;}else{const u=1-s/dn;a=UP+(DN-UP)*u*u;hl=12-9*u;}}
     return [a,hl];};
   const take=(q,now)=>{let r=null;while(q.length&&q[0].t<=now)r=q.shift();return r;};
   D3.feet=(now,dt)=>{
-    const F=(side)=>{const q=D3['q'+side],e=take(q,now);if(e){D3['last'+side]=e.t;const a=e.a||.95;TOPV.amp.bd=Math.max(TOPV.amp.bd||0,a);}const nx=q[0]?q[0].t:1e9;return stroke(now,D3['last'+side],nx,Math.min(1,nx-D3['last'+side]));};
-    const [aR,hR]=F('R'),kL=F('L');
+    const F=(side)=>{const q=D3['q'+side],e=take(q,now);if(e){D3['last'+side]=e.t;const a=e.a||.95;TOPV.amp.bd=Math.max(TOPV.amp.bd||0,a);}const nx=q[0]?q[0].t:1e9,k=stroke(now,D3['last'+side],nx,nx-D3['last'+side]),o=D3['k'+side]||(D3['k'+side]=[REST,5]);
+      if(!E.playing){const f=1-Math.exp(-dt*9);k[0]=o[0]+(REST-o[0])*f;k[1]=o[1]+(5-o[1])*f;}/* music stopped: ease off the pedal */
+      D3['k'+side]=k;return k;};
+    const [aR,hR]=F('R'),kL=F('L');{const w=tEase(TOPV.fx);kL[0]=REST+(kL[0]-REST)*w;}/* no foot on the left pedal: its beater rests */
     /* hi-hat pedal: open for an open hat, up-and-down for a foot chick, otherwise held shut */
     const e=take(D3.qH,now);if(e)D3.hat=e;const nh=D3.qH[0],s=nh?nh.t-now:9;let op=0;
     if(E.playing||s<9){if(D3.hat&&D3.hat.k==='oh'&&now-D3.hat.t<120/P.bpm)op=1;if(nh){if(nh.k==='oh'){if(s<.13)op=1;}else if(nh.k==='hp'){if(s<.2)op=s>.05?.85:0;}else if(s<.05)op=0;}}
