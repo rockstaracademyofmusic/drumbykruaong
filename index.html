@@ -297,8 +297,8 @@ header.top{position:relative}
 
 #sTop{display:none;flex:0 0 auto;border-radius:16px;overflow:hidden;border:2px solid color-mix(in srgb,var(--accent) 45%,var(--line));box-shadow:0 0 22px rgba(255,61,154,.25);background:#120a1f}
 #sTop.off{display:none!important}
-@media (orientation:portrait){#sMain:not(.top){flex-direction:column;align-items:center}#sMain:not(.top) #sCv{flex:1 1 0;height:auto;width:100%}#sWrap #sMain:not(.top) #sKid{width:min(100%,46vh);flex:0 0 auto}}
-@media (max-width:560px){#sModeBtn .lb,#sKitBtn .lb{display:none}}
+@media (orientation:portrait){#sWrap #sMain.top:has(#sTop.off) #sCv{flex:1 1 0}}
+@media (max-width:560px){#sModeBtn .lb{display:none}}
 #sTop svg{width:100%;height:100%;display:block}
 #sMain.lane,#sMain.top{align-items:stretch}
 #sMain.top #sKid{display:none!important}
@@ -563,7 +563,7 @@ header.top{position:relative}
     <div class="ptop">
       <button class="btn" id="sBack">← หน้าแรก</button>
       <strong id="sTitle"></strong>
-      <button class="btn" id="sModeBtn" title="สลับแบบโน้ต">🎼 บรรทัด</button><button class="btn" id="sKitBtn" title="เลือกแบบกลองตัวอย่าง">🧑 มือกลอง</button><button class="btn" id="sKidBtn" title="แสดง/ซ่อนกลองตัวอย่าง">🥁</button><button class="btn" id="sSet">🔊</button>
+      <button class="btn" id="sModeBtn" title="สลับแบบโน้ต">🎼 บรรทัด</button><button class="btn" id="sKidBtn" title="แสดง/ซ่อนกลองตัวอย่าง">🥁</button><button class="btn" id="sSet">🔊</button>
     </div>
     <div id="sMain"><canvas id="sCv"></canvas><div id="sKid" aria-label="กลองตัวอย่าง"></div><div id="sTop"></div></div>
     <div class="pctl">
@@ -2075,13 +2075,9 @@ function applyPlayMode(){
   let m='lane';try{m=localStorage.getItem('dcs.view')||'lane';}catch(_){}
   $('sMode').value=m;$('sMain').classList.toggle('lane',m==='lane');
   const b=$('sModeBtn');b.innerHTML=m==='lane'?'🎼<span class="lb"> บรรทัด</span>':'🎯<span class="lb"> แถบเลน</span>';
-  let kit='human';try{kit=localStorage.getItem('dcs.kit')||'human';}catch(_){}
-  $('sMain').classList.toggle('top',kit==='human');
-  $('sKitBtn').innerHTML=kit==='human'?'🧑<span class="lb"> มือกลอง</span>':'🥢<span class="lb"> ไม้ตี</span>';
-  $('sKidBtn').title='แสดง/ซ่อนกลองตัวอย่าง';
-  if(kit==='human'){if(!TP.arm.L)topInit();else topFrame(performance.now());}
+  $('sMain').classList.add('top');$('sKidBtn').title='แสดง/ซ่อนมือกลอง';
+  if(!TP.arm.L)topInit();else topFrame(performance.now());
 }
-$('sKitBtn').onclick=()=>{let k='human';try{k=localStorage.getItem('dcs.kit')||'human';}catch(_){}k=k==='human'?'sticks':'human';try{localStorage.setItem('dcs.kit',k);}catch(_){}applyPlayMode();};
 $('sModeBtn').onclick=()=>{let m=$('sMode').value==='lane'?'staff':'lane';try{localStorage.setItem('dcs.view',m);}catch(_){}applyPlayMode();};
 const _sv0=setView;setView=function(v){_sv0(v);if(v==='play')applyPlayMode();};
 
