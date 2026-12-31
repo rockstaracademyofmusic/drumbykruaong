@@ -1744,7 +1744,7 @@ function drawLanes(c,W,H,o){
   const used=LANES.filter(l=>{for(let i=0;i<P.bars*n;i++)if(P.grid[l.k][i])return true;return false;}).sort((a,b)=>POS[b.k]-POS[a.k]);
   if(!used.length)used.push(LANES.find(l=>l.k==='sd'));
   const top=40,bot=44,rowH=Math.min(140,(H-top-bot)/used.length),labW=Math.min(118,W*.22),hitX=Math.round(labW+Math.min(W*.2,150));
-  const Y=i=>top+rowH*(i+.5),rr=Math.max(8,Math.min(34,rowH*.34)),yb=top+rowH*used.length;
+  const Y=i=>top+rowH*(i+.5),rr=Math.max(8,Math.min(34,rowH*.34,W/22)),yb=top+rowH*used.length;
   used.forEach((l,i)=>{c.strokeStyle=V(l.c);c.globalAlpha=.45;c.lineWidth=1.6;c.beginPath();c.moveTo(labW,Y(i));c.lineTo(W,Y(i));c.stroke();c.globalAlpha=1;});
   c.save();c.beginPath();c.rect(labW,0,W-labW,H);c.clip();
   const gMin=Math.floor(g-(hitX-labW)/PPS)-2,gMax=Math.ceil(g+(W-hitX)/PPS)+2;
@@ -1779,8 +1779,8 @@ function drawScroll(){
   const cs=getComputedStyle(document.documentElement),V=v=>cs.getPropertyValue(v).trim()||'#888';
   const ink=V('--ink'),mute=V('--mute'),acc=V('--accent'),panel=V('--panel'),line=V('--line');
   const n=spb(P),sub=P.sub,nb=SIGS[P.sig].beats,r=rangeInfo(),tot=r.n*n;
-  const top=36,hs=Math.max(7,Math.min(22,(H-top-62)/17)),Y=p=>top+(14.5-p)*hs;
-  const clefW=Math.max(56,hs*5),hitX=Math.round(Math.min(W*.26,clefW+Math.max(60,W*.16)));
+  const hs=Math.max(7,Math.min(22,(H-36-62)/17,W/25)),top=36+Math.max(0,(H-36-62-17*hs)/2),Y=p=>top+(14.5-p)*hs;
+  const clefW=Math.max(56,hs*5),hitX=Math.round(Math.max(clefW+hs*2+4,Math.min(W*.26,clefW+Math.max(60,W*.16))));
   const ppb=+$('sZoom').value,PPS=ppb/sub,g=gNow();
   c.fillStyle=panel;c.fillRect(0,0,W,H);
   if($('sMode').value==='lane'){drawLanes(c,W,H,{ink,mute,acc,panel,line,V,n,sub,r,tot,g});return;}
